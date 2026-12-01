@@ -45,5 +45,7 @@ spec:
     prometheus:
       rules:
         enabled: true
+        labels:
+          release: kube-prometheus-stack
     postgresql:
       enabled: false

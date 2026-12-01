@@ -58,7 +58,10 @@ spec:
             devicePathFilter: "^/dev/disk/by-id/wwn-0x5002538c.*"
     monitoring:
       enabled: false
-      createPrometheusRules: false
+      createPrometheusRules: true
+      prometheusRule:
+        labels:
+          release: kube-prometheus-stack
     ingress:
       dashboard:
         ingressClassName: traefik
