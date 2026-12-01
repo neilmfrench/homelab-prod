@@ -16,6 +16,10 @@ spec:
           resolve_timeout: 5m
         receivers:
           - name: "null"
+          - name: "uptime-kuma-heartbeat"
+            webhook_configs:
+              - url: "https://status.${SECRET_DOMAIN}/api/push/${SECRET_UPTIME_KUMA_WATCHDOG_PUSH_TOKEN}?status=up&msg=Watchdog"
+                send_resolved: false
           - name: "pushover"
             pushover_configs:
               - send_resolved: true
@@ -54,10 +58,15 @@ spec:
           repeat_interval: 6h
           receiver: "null"
           routes:
+            - receiver: "uptime-kuma-heartbeat"
+              matchers:
+                - alertname = "Watchdog"
+              group_wait: 0s
+              group_interval: 1m
+              repeat_interval: 1m
             - receiver: "null"
               matchers:
-                - alertname =~ "InfoInhibitor"
-                - alertname =~ "Watchdog"
+                - alertname = "InfoInhibitor"
             # - receiver: "discord"
             #   match_re:
             #     severity: critical|warning|error
