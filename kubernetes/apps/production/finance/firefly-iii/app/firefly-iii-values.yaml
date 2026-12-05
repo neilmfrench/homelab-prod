@@ -53,6 +53,7 @@ spec:
         # APP_LOG_LEVEL: "debug"
     ingress:
       enabled: false
+    deploymentStrategyType: Recreate
     livenessProbe:
       timeoutSeconds: 5
     readinessProbe:
