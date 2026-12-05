@@ -45,7 +45,7 @@ spec:
           main:
             image:
               repository: homeassistant/home-assistant
-              tag: "2026.2.0"
+              tag: "2026.12.0"
             env:
               TZ: "${TIMEZONE}"
             probes:
@@ -81,7 +81,7 @@ spec:
                   initialDelaySeconds: 5
                   periodSeconds: 5
                   timeoutSeconds: 1
-                  failureThreshold: 30
+                  failureThreshold: 60
             resources:
               requests:
                 cpu: 100m
