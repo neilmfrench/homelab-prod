@@ -53,3 +53,7 @@ spec:
         # APP_LOG_LEVEL: "debug"
     ingress:
       enabled: false
+    livenessProbe:
+      timeoutSeconds: 5
+    readinessProbe:
+      timeoutSeconds: 5
