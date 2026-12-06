@@ -4,7 +4,7 @@ metadata:
     name: vaultwarden-data-external-home-restic-config
 type: Opaque
 stringData:
-    RESTIC_REPOSITORY: ENC[AES256_GCM,data:yscrH7iJyd/HsEe+kQui8znKTsOR/z4IsM+uxrbIQMWubnL1ii+cUoh5DO1AMVRa8/TvYs7UFwVynukIDKCucooZFFQ1BUxdAS/VIWJfTJpDlPBWvTHCWZXAhs+z33Al,iv:UcX6e7+/11Uc6y6FbxCJgmCTsTMH/aL0UcdqaI3kN8s=,tag:Pj8NoKFBf3kreoR5qNmn4A==,type:str]
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:Hp46lc4+QKB03n8fDwB1VASI5ihfj9rNQIrMp6KT4kTUQCzZbSgxB2ZOgdz9SFmiGllYggnwKrMEsaIbnjeukRk8WgijDmM4sTH8RTFt4jI2HeotXRSyDlyuNP05dalbvquCJ0VOQx94RLTOKaa5pOziYRCOXSgeRUu8euEx+cSncdduI+tFGmkI0DjJOspUPeRMmA==,iv:RE9EEsZkO10jONuaNzz07vG7C5rOmf5f3N08WNJayi0=,tag:XTeo0oOfAYzBD5e5z59DTA==,type:str]
     RESTIC_PASSWORD: ENC[AES256_GCM,data:gO2p/dAk37xQVqgRCjH+a83HMKvLwWOhU7G3u+me9muEHD9nSBpYoFbBeSEb6+ly,iv:qAZI1wH6ZD9kwYYXWKIerhe1DwHl7EfSEk4gCx6GrUU=,tag:+Nl5x5F4rN8EwiWX+nKRjg==,type:str]
 sops:
     age:
@@ -17,7 +17,7 @@ sops:
             TjZwTmZUK1FrS1BQZ01ReEx0WHFxaWcKiFJPCarTYLPC514oAFjeJf8fHzyfwSjC
             8Qe8VsXz7lNXYYEOGjxpPK4VFrkunhQWsZBH5F0qla0dVNyfXr80HQ==
             -----END AGE ENCRYPTED FILE-----
-    lastmodified: "2026-04-07T18:44:24Z"
-    mac: ENC[AES256_GCM,data:wiUCK8r7o3KC7wZjed9IcwGeuCC/Fk0R6zByvb2ptLkGXq7+RrivTI9HQV5aXLyS1CepX1qVnld6h2pN/b4MxERg1D6g6/DDMs/j2Meqobl04QYrEd9CyUQoMTsjwGRpzxqKPf3lY0rr/dzrjF+44ATagNfpBPlq2K/QnKLG1Ao=,iv:18cVHGNRpzgyHHXtC2TG+P6wYe02IRqEuY0FwtRYtnA=,tag:vRX9D1pD9MAwiQpCqbZXFg==,type:str]
+    lastmodified: "2026-12-06T02:23:22Z"
+    mac: ENC[AES256_GCM,data:Q2R/p9uIBcbaTFp5OZ6i018FAtNir67QU+6UuxBWeq5YoU5g0hJMOY5/ejjdFPUxdUhXO3vzgxel6KJn9Omt4tBxYE/eejyoBP8UqTHDfc/8PJ7J29teZJt+Z0MLALHADMBB6xzld12+KIrrutkyCzl/cgmVED9B3eIvpgXb3WU=,iv:EFS667/JXOV+C49774eh4HDGIae3t+1d0aSoDk5+d2o=,tag:TF7OVItgknJOElpW0HjsjA==,type:str]
     encrypted_regex: ^(data|stringData)$
     version: 3.10.2

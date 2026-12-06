@@ -4,7 +4,7 @@ metadata:
     name: blog-data-external-home-restic-config
 type: Opaque
 stringData:
-    RESTIC_REPOSITORY: ENC[AES256_GCM,data:mMAGfES3IKeXEFwB7U+/LpA3qVY38Aqy62qQSxD4R7UpPSs2hTd+HoCVPFJOprsH2WpGKKe3nN0X8qUgNID3PrOc2GcDTD9+efQPY7iBvpX7OCQ9QIxCaQ==,iv:r7fFIwEyYBrQFEd8Zu3XIF8RbbS9vxEzSgz8/EDVdoQ=,tag:wqdhrS5SpXlumX0v+N4fxw==,type:str]
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:gWo1KVM0aAIc6CONn16fj4WAKdCVpnGudNzIDFCyZABaKGirWEYWK6jehWQyHHqM+KQT8JQGZ57hqWPW1Bz9ZErEBFbtbEYTuuQg0WMvRoOFmA3kPA0DIGBmEh8Tz8oq7A72KcQH1IOPpVzkoAc/Wv8xj+FPjznVucMvHD/aAc8TKf5IlVJC8pIwiQ==,iv:2aGf1ysy22K/5J4L5lSV5Vx/WEfSAU4MTtJSP1j9H0Y=,tag:7k2nptBRebDX2m98kp1TJw==,type:str]
     RESTIC_PASSWORD: ENC[AES256_GCM,data:o+1dj+WtpovBFWmqj9g/PZ9bHdA+BHlcdFfcuAzboMinTw9+ZIIK6Fkn/e9YANkt,iv:ejK4+G2R9nkR3RHeX5XKHdtNk8Na2TdAPOO4UfzhyCM=,tag:xQ0QYEKKnVqn4SQc4fFwtg==,type:str]
 sops:
     age:
@@ -17,7 +17,7 @@ sops:
             bmZxTTEwSldEVGJBemUrMFhrYXlkQkkK29q3LvmxVpkXnACiK9gnQX/NH60aZ1r6
             Nc5GXlJw3bz062hVxhjRoOxS/Eko2nOePc7WXzmU6jmu7pVy7reljg==
             -----END AGE ENCRYPTED FILE-----
-    lastmodified: "2026-04-06T23:03:29Z"
-    mac: ENC[AES256_GCM,data:BEVsvrCin+KVYieop+duIdVvcj/pRCkjta+BGpyfdiNNRd8lgU+f1gthC335WwFnfxW9vD3tM8FgmVzeeRDghmOCtOYqFkR14D+/vmtVOXdAwUcU3dukw8ggB75J5OXNbEIyL55BAKamgYkFnq2axsA23x8ajeXE9Xm5VEvUZsQ=,iv:JYo8Izq8lhA2DLd9ScbXa1cwlDPavre+ykNC0PHm4Vg=,tag:WaPPpjQOK41/bLfUkA+eSA==,type:str]
+    lastmodified: "2026-12-06T02:23:22Z"
+    mac: ENC[AES256_GCM,data:eBScnUSVM8e9xcM9cypxt+8d/MLXRq4xSm8buBl6UlJWtkEIPfkp52JdkWGXcgMQ4dmkq9qU4Pvh9tRWRHdkEtyV2icUgxLLN7Dw2Inc2ew2yFjJxoPbZi9ZpDe21I1k5PnUb8ZkccyfFdyAwJ13SUKkMcIu1A1jEMSEpmf7kjU=,iv:LIqaIjyfsvtAYy+9m4/fX8LJhJysaNX2uxO33o77Taw=,tag:gcTdN6Kp8hMj2la5NXlfZQ==,type:str]
     encrypted_regex: ^(data|stringData)$
     version: 3.10.2

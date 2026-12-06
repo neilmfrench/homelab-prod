@@ -4,7 +4,7 @@ metadata:
     name: minecraft-data-external-home-restic-config
 type: Opaque
 stringData:
-    RESTIC_REPOSITORY: ENC[AES256_GCM,data:E4mdC6lWrJdAkAlcw7uPMgSruCYWDyFjkOgGxNaXt6Y9iToIeT4bDT1D58BFgqJaDGz0mAI5D9ceYTRxVU1LOt/ucv5i5ekfiKSfd44COC+J/kQseOZXSpNFvUZS,iv:nUR+WaR1X/poOQW/mHE0oxrszhjdddeSv4XgffU0ceE=,tag:IKt1O/nVAPo3eO/QT0bZiA==,type:str]
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:MthBpXglJXuR0FDElhf6YOdS2fwTJtsnYlbkAEtfnaI25siCas9ZJufnLqLEVL9n0JgYNr4PwV9o+Ai8Pr+2NNxNf+GbTs/wm4afxE5RHeIactPAKaQ8x1GSI7i4Z8mJrfrfjEDhJcv5L2JgMZ2f18jCOg3JO7b9HpG4mIAvJMmR7aHR9AxqokZV2HujZA0T,iv:fymcoth4uvXUx83HNbm4b2GTRF/WCAP7nZXHtxLCJWw=,tag:jPcbU9U+dSn/3eakSM3n5g==,type:str]
     RESTIC_PASSWORD: ENC[AES256_GCM,data:cgxt8Cw0nAhtIsaLUUeJe0VNgUbZA2B2We4wSeAv1BMD8wqOtK0kFgGVdPWllU/3,iv:mVpl6JrsaDSWbQZt7naUPbvHouBX5zsCpeYlrn60J14=,tag:CqHmnJ/SLhPkdr1oVeUwzQ==,type:str]
 sops:
     age:
@@ -17,7 +17,7 @@ sops:
             RG1VY1NkSDlRMFhNZm1DZU1PM3BwRGcKVj7LVynfqiaFK1TuWWIA9OLxcLfGbn4L
             Y5PfIT85M8LDN60E1fe2e716XE13OEmI8lONmSNr5jNpC1wUsCJqAw==
             -----END AGE ENCRYPTED FILE-----
-    lastmodified: "2026-04-06T22:43:08Z"
-    mac: ENC[AES256_GCM,data:2/DIiuJaZ9P2Ox7KiB8uMgk5bksaqqgsr04HwlpXzhfy03QKH+Od12RVkxUj0v03d5pmZu7aHp8XHpQDOK3IIZzHY57BkEPiixsT+bdchW9vn3kvr+uQaN0KsBSSeLpE8DIN/nHQo/JiSw0TZJm8RbXyDC6s5vgERPNN5qt6vvY=,iv:aJjJkcPY25CDlo7NeEL8gvWnLWxviO0eEg0tgKdB45Q=,tag:8dSUmtsKjxh8LWtFD+6xTw==,type:str]
+    lastmodified: "2026-12-06T02:23:22Z"
+    mac: ENC[AES256_GCM,data:bw+axiIDJikyfD7LReOoSQvUnCSadWYFrXFSxcn4IyVHgY9SZsI5NxplGxW+kJNcSnTO3etoOpwx9NAJiThyKaLDslWPnjpW8Aq/c4RTY7TewZ1QYrKWGtEXoqbLpD0gKUuPxcjwlakuga1e4UBq2M93nGTkLA/xEzhsdmkCLJs=,iv:/g/FeGS0D5anBAKG2VyDJiulOaaUGB0qMUdOmCFUSlg=,tag:cWQr8Qex7z3dEmwd/v2BeA==,type:str]
     encrypted_regex: ^(data|stringData)$
     version: 3.10.2

@@ -4,7 +4,7 @@ metadata:
     name: firefly-iii-external-home-data-restic-config
 type: Opaque
 stringData:
-    RESTIC_REPOSITORY: ENC[AES256_GCM,data:dFcoVYLT9KXfwrqZmJVBEnMKSqJxvEFvNIkmmo5kFW7pWlSjwqpWqt6ID/iUCE0YrYk4EXoqt0mpaqJl9wmeTGx60Lro/CS7U4uyePtv6QKNtzHEA6NhFV2hXg==,iv:MI9/QQy5AY/DMutaJatfx/4QRk1FdbqS/qAoNO1ed7o=,tag:Ugxu4k1gP12+W4DvhiLTaw==,type:str]
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:knISPnoz5L5gLoYCqHkrXC3C5OA47uhz+vlBmCUhdf4U4xmnW0jgELZVaTBnLO9SVsk7Evo93o0I3dNTq5fHxFObpdVnwaA1uQC96rLiePD81CX2Sa4r11xrYmHWWBO5dfgH9PFehh7kwJoZ04sCLrJxungYgrHv1CoYc5BkaOnf7C/AefdnkZN4ZM6XYQ==,iv:kbcwQFWeilZfVOkJwyYOPIRU7f8BBHl3HEwRS2Toxcw=,tag:08HmDEH0G1RmXSENsut+0A==,type:str]
     RESTIC_PASSWORD: ENC[AES256_GCM,data:tRUqfvjR6x3g0AJxVtxd6HRK7JAaQuwzj1yl/a2a5OhVlKYx4B/uiNKr3JkvHwbe,iv:zXpcOHfMWANc1K17eOt359uDXVXn5yT8INV1nL5slfc=,tag:KAJvD3xIqGMJyjp9/LjXSg==,type:str]
 sops:
     age:
@@ -17,7 +17,7 @@ sops:
             UkRocDg5UUJ4d3NQdFE0cWtWTzM1ekEKG0jvyj1lt6tm3I2BcZi8T5GBn7MedLBH
             SA4GN2k+Nep3vgwkF9UCxaZNmT59NI4P8W75s1k81vQlk6CtAhRUvg==
             -----END AGE ENCRYPTED FILE-----
-    lastmodified: "2026-04-06T19:48:24Z"
-    mac: ENC[AES256_GCM,data:r2k8BbGd/+h6Gu7ZXBaBIzN4KZlFWN4YHtZMJc7mQkSVfL+oiSumLH90HLtAIXDbV+ET4PGcyw7LIbnnpwKx2lTXOH1Cy06nq3QRLTpBTxdyFZZWrQZMtxmkbKS0Z2RQnqZjxvlLU86SpQBacPXjrZzhmCih4Ckl8UDwg8Rq/jQ=,iv:E0I0q8pfCVHYhno1QFrphOyREvo4E+CIJTCyhuYkJnA=,tag:xkV4812WmayKs1fzDEvYnw==,type:str]
+    lastmodified: "2026-12-06T02:23:22Z"
+    mac: ENC[AES256_GCM,data:+GXgH9GiMfC5U/gFNe+syQMZ4wAyiI9IhE6LfsjNwzFNxeXVxYuLHjG4CwTlRqbO4kF84rVjWCZLQLM6daYyjWcoiLjcDZCdKBFZA2B0nNDU/AA3Eb1Ym7IZTJWUpbBtbKSLGzqMIiv9KxkWwjtJDUBaPk/UGU29BH6cGxBK03I=,iv:4jiMUJtX0/MK74SCDA/2ZrzWXTsFAq1XZ/3cXAG6gIc=,tag:YRbozro7kUWwBqQyRwjMAw==,type:str]
     encrypted_regex: ^(data|stringData)$
     version: 3.10.2

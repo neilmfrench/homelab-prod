@@ -4,7 +4,7 @@ metadata:
     name: pocketbase-data-external-home-restic-config
 type: Opaque
 stringData:
-    RESTIC_REPOSITORY: ENC[AES256_GCM,data:19XPlz5dSvVhDNlMPIBzFhuZ8rS8QmwfiG8EsmrSCF6AHu5zasVEdXWgOeHTLuhRP6JOv86hk1HVxoXtEaTDFcxZ8k3KNhscqOE35IdYWh884J6MiZ/5KtshFNfZ0w==,iv:FcMU/jqIe6TJ7b0q4FAax1V0VITZyqmPJKCJKPqu3Bg=,tag:lFY9kuYqeGwlFIUoTSob1w==,type:str]
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:b0l/c94PfFUM2UclcYCeQ3JCF/1wgh8d8ne+PjMSMKTMcMyPWl1CVdWl5HsTJ0eVlGMSCLOUTLMWer0B8KLw4J92ojob05qnNATIecrUj0GsknZQayznSv0CP8FwvdtaftI8QdHZa0rCpvH3MN4gQ5jCH7IH9HgU9hM0+9cRuCXgd2Om4zAunC7Cpz4LX1Zp8Q==,iv:XXxJePzzkvOauWkJ/9pmbzlFZ2RyfnAa/qpM0ngkSJ0=,tag:G0mka3glu7s/Qpk2/NczRw==,type:str]
     RESTIC_PASSWORD: ENC[AES256_GCM,data:Rw+9ls0tAqLlutvCkMqyHJye23VdzJxZYYP+mzA3r639agbRP6PImDgOtwx+Z2Ac,iv:XujNZ8obnXkNvBsp55e2mLQhpVmlwy+vF4SANPNug2E=,tag:kcU/WEVeLzSIu4DR/LqtrA==,type:str]
 sops:
     age:
@@ -17,7 +17,7 @@ sops:
             V1ZBV1AyNUtKVk05Ly91WHlZRkFsUUkK/drEEKwTLIEkQDWHQjps7emxaHeAwfPt
             ZlBuFpn/+wGrVQuqHyCjNX7MJZ5cB93f8C/iNiS2FG8RGK6iuDB/Fw==
             -----END AGE ENCRYPTED FILE-----
-    lastmodified: "2026-04-06T23:25:02Z"
-    mac: ENC[AES256_GCM,data:mxlem+c3i9h8UUe4yEX96Wvs4hx3+RlvAYZIcM7nF41wvwJI6f6+D4mB/6xcS57CfI38PI1gJlbm+ix6uVFXWdozEdvShq3B//IzgkcaWLr03o7/eEzo8xY0Y7AmNrUnGJQGjWZIl5ldkKTTlgf7z7JJdvtTcyXNUXmiZSK1vLg=,iv:VHoaxnoqdb2tQ764rBEIYyOySEKjF0QQAz98fp8LPfY=,tag:51azkncLI28RePkiKuLrrA==,type:str]
+    lastmodified: "2026-12-06T02:23:22Z"
+    mac: ENC[AES256_GCM,data:E/QJK+G5bf9zYmnOvV2CY0EuxffXPKXx3ldxlTi8iXz395nTa6LTnWqkaVBqbcDrGf+FfYYC9pNchXzxgxpHZs2wOQcroBhvmz0lN8ZAa9VLql64XzjjMLWK0a5tIe8tCN+lIXBTPJpcemnxB5LzowaW3u4Fv70lfvQ8+iFDD+E=,iv:nCqbSN1BFzU6vNvCVc/8pCSYFCNsFYZf54gpqZXemok=,tag:YEV3obGOym1COFika9WHeg==,type:str]
     encrypted_regex: ^(data|stringData)$
     version: 3.10.2

@@ -4,7 +4,7 @@ metadata:
     name: bookstack-data-external-home-restic-config
 type: Opaque
 stringData:
-    RESTIC_REPOSITORY: ENC[AES256_GCM,data:xC5BBt2imH/ViRfzJqAfcCEUmtgZ/OTo8vRpYi8D7XMj+fKOcf5oHTd6DSErmRULxz7XIlUOcp8lVz9r7pdDm947oFzFf93pdQJDE1O+BT8xWrnwUVRF6guX4tyh,iv:61grnz2mv/4paCgkyLO56ONKV3WzHa+ReWe5jfWLEwQ=,tag:q7t8xPUnIvVlfwungGgL5Q==,type:str]
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:acQvGfAlQNnH6al+eMdu1prqz0f5iUUjZPNCopV/Zb08OfdUBF4uB9Aj5Ety/IOhwBc0+Ggzcmkig/FYH9rLp0gHJ6Eiy010eM5S9ddLVT7tP9z4Lrx+rNtBCA/g12mqIcCSrd2qMkn9HQr4p5hlgCUpQs7ZoRTXP0apcYVXUEeqQL5ZY+MPJqHjkV3MrRS7,iv:LeTcYfnMg24UfI/DQMixPF+5n7sT+8d1qg2pHXIh9MM=,tag:PFQ2DtoPlKOnEl6fIXBImg==,type:str]
     RESTIC_PASSWORD: ENC[AES256_GCM,data:NFaDDffc9AaLgdhNfY3hMIx9xX0/FSeuWt/HNlYjNIOn9pA/eMhRLIb5KtUtRGEg,iv:R6T/s/k0bhtOz21xxmmIq76oIKPceAB1kdZIsvpU3A4=,tag:OTMWW2+iNCWSZ6S0+kifTQ==,type:str]
 sops:
     age:
@@ -17,7 +17,7 @@ sops:
             WWppdnY0ZWdBM0JoTkQ2d0hMeHhDVWMKTvLgF3Q1SDqmCDGkbJ8x7Kw4TuwhaaGp
             MDThYlN1e2oYcJ528L2Mh9fi98YOlPQjPE3+KbAkVFoOCSoEaLLLIA==
             -----END AGE ENCRYPTED FILE-----
-    lastmodified: "2026-04-06T23:05:50Z"
-    mac: ENC[AES256_GCM,data:laub2NuWH7jljZJw97MtGD74HbaGsCXVL3mpVHmH/w0DSz4WGr/ALY52MyJ+9kUlsFZbTFzv2AURLcO6vstAr9a9zP3yf52YbjHVu3V4/mM3bDBTtkKQEOJPU9kRi5aX+QsqXhnPnY/50WIMRyhNxhF1lLPHCIRZKJYUTk7tzqc=,iv:bPz52RXKex8cD+7X40tifSByCjPmr3B4Dpk1Sw2Admk=,tag:+z4SNVi+71R/VS7LtNtV2g==,type:str]
+    lastmodified: "2026-12-06T02:23:22Z"
+    mac: ENC[AES256_GCM,data:NZkyRKCkVkxVDmDfaIvPxZVutAheJhGZEZOpeM1rGw8TayQLSkcdwGhYBIru+Qg4MRnyZiYal4+8LufsPi2FStye0eOsMJ8AUVfqQZi1Zt+kcgT65kAQOrgbMErePUD2VoNAGFDahjewQdkN7FdAXSIZ+Ubv6IlWm6yhclQt9NM=,iv:wSWzejfGW9ywBfnEGg3wOERKKmFATd5NOVeMbSlGeeQ=,tag:yTCrsMzi6BYy74aelriKnw==,type:str]
     encrypted_regex: ^(data|stringData)$
     version: 3.10.2

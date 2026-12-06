@@ -4,7 +4,7 @@ metadata:
     name: gitea-data-external-home-restic-config
 type: Opaque
 stringData:
-    RESTIC_REPOSITORY: ENC[AES256_GCM,data:6Oqg5JhP5YqO27pUyMK/ouE/XzlqcFcY8mb8V3IKAXwzzGomf3oL9pYff7mtsv1PUFDgh5Qx+jmj5Uj+o7oDV6jiDeuUoGGVBJU8tY71rv1hdMl7DHF4Lwo=,iv:JFfraTzuM0jOz3mYA99ckw0MrGPZtcx1kkJ4jcPFgCs=,tag:JPI0Cr45yTimSXIjyPuZSw==,type:str]
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:6uJtHHUy5HmOXlkbwAf3cEaH3Si03Sz+eMriKujKFIp21T+7dgBC7uOL3u1nsD8A3DttQQFk/N7V2qRXkeAvF26436ju58HjLHy97inod7eKybhGgRkk9fFGPY3v64jMzlqWTTkhyWdgvFbHIFWXF53FCLjAYQ372y5lZsz+fLvl7DTz6+/tsnNN0Nc=,iv:wms6LJNO+Kho6zrojB66zf1UFjgFjwU0gOzoy+EM2iY=,tag:SCyw02Q9qhuBuNEofWLASA==,type:str]
     RESTIC_PASSWORD: ENC[AES256_GCM,data:9nB/BW1AYQCj8r+3V2kXbqmohiMl0fD1J7zC2swMbReH9vVtlKaZEW1t0KHGmH8E,iv:TqOscX5MBnGGbUprdlXnoPbcnGvneOHKDJKepV6mB6M=,tag:tAF1WQem8YNzUwL0g7RyQA==,type:str]
 sops:
     age:
@@ -17,7 +17,7 @@ sops:
             bU5ORzBHQXZIeHdzWU9tZk1KZTdLcVEKLr7wkRLAzoDxMOuHaeahE/M2zR8YPiE0
             oO0x72g1Lb5uCF29oaXpW2vBLYGmGkvP2rRTZ2vixlU0V7rTGxMbtA==
             -----END AGE ENCRYPTED FILE-----
-    lastmodified: "2026-04-06T23:07:27Z"
-    mac: ENC[AES256_GCM,data:z4xs9erigyzdplaNzFiXRRvELClH555QZ0GMopJS17Wvek2KcPKIpA6zfdsE7lLcscvt1ZFu77eP464rp6/fACEK55g6QgsuScjdUgX2Y9Tfj8LxMCiNPB+9W78NwKQ1/XmipF5t88sNigd0Nqzv2+NGapUV51urnsN8zUzQ13o=,iv:jLXMxZ0y7we2wm5VDpltNTh/JDmYetCDDzeAeGCwl9c=,tag:ztYw1fjl38Ob2pTiCGgHyw==,type:str]
+    lastmodified: "2026-12-06T02:23:22Z"
+    mac: ENC[AES256_GCM,data:dnzF8I4zk6iqZc925IXFqyYOOCXu2T2lJ+s7jR3wBXGROnu30byj4KLJb4feVvFdn27lxwZf6Ltc4vaf2YbnBuA9sOBp20edR3gLSfOnc4uaR2/PSmyQep4qx/c2sVchyrhjBkVrpbJw5KKhReYWa4OP/m7qpj3+2mf6E8eDvcE=,iv:avY76JAaaa6xOT/5uIYeQRqsFdl2YeBr7XdSlY4u1VE=,tag:JZZl0PxnngMz2t3iYrBM5Q==,type:str]
     encrypted_regex: ^(data|stringData)$
     version: 3.10.2

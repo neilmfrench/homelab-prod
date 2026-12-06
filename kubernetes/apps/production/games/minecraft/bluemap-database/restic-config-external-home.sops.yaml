@@ -4,7 +4,7 @@ metadata:
     name: external-home-mariadb-restic-config
 type: Opaque
 stringData:
-    RESTIC_REPOSITORY: ENC[AES256_GCM,data:JI31P28JFqUUO0rrhxn9hoeNTBKM/H7FJAd2fnDsEVNew0gR+y8b7Jlgvdc0VVeJS0JmFqu0ssaRAHCQeRYxVqidpx25Wfc7JRcNGCq6d1+hzxD2Pn1Fe3o=,iv:oiKoFNkPwOXukADV5DuxLCda2PsYAOnQunRdGulq7Y4=,tag:jIJtobVpEnk4lJRfdB5Xwg==,type:str]
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:dndn9lZxhY9JajmvqA9Q74Q21rMQzBe2TQn5Ivw2h+yu6JTb9PCe811H7LipDhi6dj68Czuvm0XGWL6Kl2RkfJXg9ndHL/+9XJfGBUYRD9DGCY2meYtZPiNX/5TNMEPBnGPZcNjKOgJbU+viguP+ZwrylDT5IypwHJM4vE65YaRbIBVOxfDw0azjAbs=,iv:fGoIV1KdmojNnACVkMlaC/y1u+43XD1Q6bdYAFTBJNY=,tag:BHGWD/9zYcqU3nHYP1b2Jg==,type:str]
     RESTIC_PASSWORD: ENC[AES256_GCM,data:fTg6WEXYNiwYyWe61nYs/Sw/FcD5obuo+UxRquOFheo9vc9IFZ2xHFNxg2u+xmyu,iv:gwQL4wxkOdna56ujqaPo15EYPdIvGrRnDxVq5/CKNwM=,tag:j54k9mhGfiSqTIrizfKRtw==,type:str]
 sops:
     age:
@@ -17,7 +17,7 @@ sops:
             WFA3M1dvSkl3YU84U3VhM3BLR3ZGclkKgco3OIFKyjJj4M5MZcLW12N7nEVpy9pH
             UbyDt8IeR6c1qTbZtlQRW92+OPDQAOsJ4HgxHOqyxEXPQBjPgbeyDg==
             -----END AGE ENCRYPTED FILE-----
-    lastmodified: "2026-04-06T22:46:56Z"
-    mac: ENC[AES256_GCM,data:cSkpUL4WU1k27VPCYiCYXjQvWGVnG+J+DyXrz+BYaee3nWRoFumnStwVAVNFRyqwughnfLIUs0iyTpxq9AMTjVEFThaNckfXeVNYlE7oUwBd433U0sYLu6EhYxP+6UxFfewSmj4iQ1eQb0xy6hovjyL8Y9p18U3As7linJQ9rHk=,iv:hcxy5LZ/wS7WUXnUBdjnKRG2c5B7CKuxx1bb2blZTP8=,tag:/nmXva/XnnrsiJIouG8oHg==,type:str]
+    lastmodified: "2026-12-06T02:23:22Z"
+    mac: ENC[AES256_GCM,data:oVHnJgvzkquiuo4wNXnn2N8GImj+M5wc4spiCTDMc8dvAeHsSM8GrNDP0hhBQR9YWkjh4wdvocV4F0PM7NKzEEgrV/q0CJmeCdNGPL5aJUt+j18C4Y4QpLLRsrJBHIEY/vcdvt/DX+J/ubg+EEPrLnm9w8qmTUaK6cNTX26SD3w=,iv:Q/Q5dgT6wP4OS6EjxBNyxQVfZQ0uM7VydiaIaYMI4yA=,tag:RrBiSyJ8myGO5iDKayQavw==,type:str]
     encrypted_regex: ^(data|stringData)$
     version: 3.10.2

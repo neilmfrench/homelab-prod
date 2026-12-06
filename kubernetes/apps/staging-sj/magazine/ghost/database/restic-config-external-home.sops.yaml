@@ -4,7 +4,7 @@ metadata:
     name: external-home-mysql-restic-config
 type: Opaque
 stringData:
-    RESTIC_REPOSITORY: ENC[AES256_GCM,data:zZglOdK2qp1ZC0X9oNrhTBjhWpXsg13k3cDc0G2y7RRpsEVmnH7WOYAWoMogCkjBMSEK8rVMuUPsBNLVLBUbJ+ioQJNqfJs/NR5Pve1KS5Z9coUT6w1L,iv:HC+cJ694krA+ROcPa10PCfztTHDyKqGXlOgw0VYVUl8=,tag:rwQBxaHRSwBVP2TecKf8CA==,type:str]
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:IMUZ7z46Lb4Ob1jMlATtnNXLXaU2+UIEQGo/4RXp82KTrTSB0wODwGrwYNLOqlXShhdN883gXFr+sOHF5jNMlmTKGmPZ9T42gZMV2UHpZk8Squ29vyDRXn22dCrWz5xdW6nAOPzi++6axrN66PAXdvrfpoWfLpkzEYTE2tEU0E+828iyqcfpHEn+,iv:htOnCpKnPhCYP8ppEGOxr6zxHC0TY4SnjygcHfGSV7s=,tag:KoWJ0zHOOsqAZ6PjPNxYhA==,type:str]
     RESTIC_PASSWORD: ENC[AES256_GCM,data:SZrEiKETRCcL0DyLLLSehlM1E18U/7lBVEBNSG35RcnvxLnsn9B879e6B8lG5u2Z,iv:MjRul3v5Hz4SMsffio6/XV4rDPG6jJ1DkUhG1CGMWSI=,tag:q9HW8O9PO2KxbukjXJDCoA==,type:str]
 sops:
     age:
@@ -17,7 +17,7 @@ sops:
             VHltLzV1cUMra2FHbFhuTVpURzZNOTQKANEn1HZr6A2r0jjG1uIwgpZ2tq4VnHwK
             FvpFyNmsl9gjbFoQl4q5VQDy1RqLAEp+5XPyoMQmoNFzv/x/nYHLFg==
             -----END AGE ENCRYPTED FILE-----
-    lastmodified: "2026-04-07T18:12:20Z"
-    mac: ENC[AES256_GCM,data:p+Yvb0SBmskZhDfBd/OopGNPwQLfLRo794+v+v7wIB8xzxlTHz+RjnWhYp9jap8XGZunwKTZDc23MxiqYqbKLaThdNUKXVkFJ0zfIQkP5VYRKA0dy5B4o4e41afLFHg9nLD9dQDhkHLuIldQ+vxPZxcYiSST4HivAM/2TdF7zbE=,iv:TqgJHzHuOGYDGY9csOJxri1toI3XV+fXZgku8L2JdjE=,tag:woyf/MgldOBRfePB+pzXjg==,type:str]
+    lastmodified: "2026-12-06T02:23:22Z"
+    mac: ENC[AES256_GCM,data:s4NH9meTK7Yk7cDmNV4czxU2/PBJytLetqAR3naZgZoaHeC2XYJPfuJbpHstV5HKyB+KAE/8ju2kYmXLMhXlFZNMkAoiIKl0IPLb+anJLeEtevF0XcyI4/UcxzWAJbCH3K6z4ywy9RMJKQkLx5jaA74zqjOpOTlCks3QurL2Vx0=,iv:YsEobQ0C+llxXI3Ja3H3rqSPmIEx5vgeIXE9bWe1s0w=,tag:zH3WJ/jaSfIVBdNqu3XAPg==,type:str]
     encrypted_regex: ^(data|stringData)$
     version: 3.10.2
