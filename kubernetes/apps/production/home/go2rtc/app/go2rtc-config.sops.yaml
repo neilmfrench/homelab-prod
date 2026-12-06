@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: go2rtc-config
+type: Opaque
+stringData:
+    go2rtc.yaml: ENC[AES256_GCM,data:0xQTxBp12Tc6Px7r0LbIL+MlIKfjIcoJSUn0EC7Ykb5WI4+RzZPcy6IKrpogfL4hHUg3Y4e1tJLZOycpWIr+sysVpzqvLFYgcL1updTs9bq+qrF7eAq7Vt13wMJRC6Akk2RlL2K4iiJmWNkCqT63Jjz+Zd4i0+Qr7JuAW7sl8fQQ97g4JpuuJyFcu9PFenmadxUr/eBGMi/IYVDCT9RX7ojXqZBh1Wlgh0jf907CsZUN9HO3KLS/Qg9J6/7gfE6Ed1y0sjpS3oKkOaDqg6Dn3I7hjx9Bnk1vatVeXhZ+FwUNQaZBCbeyZ5qE2FsKv+8cN6JwCJLqcgUgWQsXrRPnfVpQhzHsWPg0ShDsdXmNCybBm/0JXyQ8infaY64jcWz/1V/M4/NRc7rVQjkq8llvkDHbhPN/fFzv676IZlMWaWXILbQom6LBfA2NrhVJgmJXkHWtDfq6qD7pTP3tKpIaJetBin/uoEfnA01io7/fv35OC/ke4rslu+keAVZFYKG/+KdQbHG+blLwvjbAwHcmuvvHQEEiNaDtJfg4Xg7FveX7Q2jwO7VN7W+mNQKruD0l0AAGJXwOuBaSpa0fJaoiHnDXlNqOrKMdDxe1rzkolFdqSCYMDgf1rohlPKD5IjqTZDIDDJQXO5MlXemXYcZ1O9KCvnccIstsA+AkgQSUr2XztWuQKu1OHtWPeL/7RAo/Ir6pORuPlCeacEXDdZ1z+L6ZczdjhBumzfgcmhKCGNNs8Sb/C+HWDsJwiSYv7O18+5rj9ixWHFeTfueJbF1q1hURz9VpGBgn/toQUKW6k4AwUSWuRAeW9GTVRw/u3r5BDPhVlEylVHsEMbGtALJXliTVPcM0XF6UKeppEg6L0q3qbsgzA9N/r1yPxgVbpIi+PUIo9FueK9FBi5sT8E0RPEt/,iv:9QPEmPVz5b5SxKR2H4E1bl2F7TjJP7b5uCNtnyxKtyI=,tag:1xnlygDIv/YKLtObGttlIA==,type:str]
+sops:
+    age:
+        - recipient: age1fl92uj8fwujcphes4cxm82qlztxf4kh6j0d2a9at7alpml266p3sedrvx3
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSAxcEtxODA1VjBpNEVGeS9y
+            RE1qNkNlYWRRWlRoNStCYkhjdzdJMTJrL2ljClpIcmRacW4wV2JsWlUyZmgvTEIv
+            OEc4NnptTUtpTGsxSEY2UDNOYmJNckEKLS0tIENXOFpPWjVia2p1Z3N3QTBYRkpT
+            YW5HcDJlZFBwTHI1ZW9sY2I1VXZwS3cKi7yFT1pL8sYgN0X+uLOBCxseXNXGTCJC
+            RhtNCRNmVFQpqUSKTuzGopyonsohkB2cwnhoiSnJ3utUhnDBZ20ysQ==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2026-12-06T02:48:36Z"
+    mac: ENC[AES256_GCM,data:G7wPz0zevNoYcWZQmtGPclksqnrzscXSk6qYmPL0GHnkWh/CNh1l9F9Yc8PWb55a4o7HZ2ExPbt8OOSBR5faKglvCMSKlk8UOpSefhyo3w18Zt6zwvDSNmGvBkLxlR7J9EoITYD2evTuaEaM/I9BmQfke/K+ZdpqUmusTMwp9+A=,iv:x090zlTz23oG7XyKcah+apgelANuja9UjtkSo+zSRT0=,tag:egZHns1DhU7otHjfItJ7sA==,type:str]
+    encrypted_regex: ^(data|stringData)$
+    version: 3.10.2
