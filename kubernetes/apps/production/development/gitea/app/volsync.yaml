@@ -26,7 +26,7 @@ spec:
   trigger:
     schedule: "20 8 * * *"
   restic:
-    unlock: "unlock-11-08-2026"
+    unlock: "unlock-12-09-2026"
     copyMethod: Snapshot
     pruneIntervalDays: 7
     repository: gitea-data-external-home-restic-config
