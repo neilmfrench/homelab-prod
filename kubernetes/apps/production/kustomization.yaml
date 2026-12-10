@@ -15,7 +15,3 @@ resources:
   - ./passport
   - ./home
   - ./argocd
-  # - ./networking
-  # - ./tekton-operator
-  # - ./tekton-pipelines
-  # - ./magazine

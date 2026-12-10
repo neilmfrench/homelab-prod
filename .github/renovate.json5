@@ -1,56 +1,193 @@
 {
-  "extends": [
-    "config:base",
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+
+  extends: [
+    "config:recommended",
     "docker:enableMajor",
-    ":disableRateLimiting",
     ":dependencyDashboard",
     ":semanticCommits",
     ":enablePreCommit",
-    ":automergeDigest",
-    ":automergeBranch",
-    "github>onedr0p/flux-cluster-template//.renovaterc.json5",
-    "helpers:pinGitHubActionDigests"
+    "helpers:pinGitHubActionDigests",
   ],
-  "dependencyDashboard": true,
-  "dependencyDashboardTitle": "Renovate Dashboard 🤖",
-  "suppressNotifications": ["prIgnoreNotification"],
-  "rebaseWhen": "conflicted",
-  "schedule": ["at any time"],
-  "pre-commit": {
-    "enabled": true
+
+  dependencyDashboard: {
+    title: "Renovate Dashboard 🤖",
   },
-  "flux": {
-    "fileMatch": ["kubernetes/.+\\.ya?ml$"]
+  suppressNotifications: ["prIgnoreNotification"],
+  rebaseWhen: "conflicted",
+
+  prConcurrentLimit: 10,
+  prHourlyLimit: 2,
+
+  flux: {
+    managerFilePatterns: ["/^kubernetes/.+\\.ya?ml$/"],
   },
   "helm-values": {
-    "fileMatch": ["kubernetes/.+\\.ya?ml$"]
+    managerFilePatterns: ["/^kubernetes/.+\\.ya?ml$/"],
   },
-  "kubernetes": {
-    "fileMatch": ["kubernetes/.+\\.ya?ml$", "provision/ansible/.+\\.ya?ml.j2$"]
+  kubernetes: {
+    managerFilePatterns: ["/^kubernetes/.+\\.ya?ml$/"],
   },
-  "regexManagers": [
-    // "Process various other dependencies",
+
+  customManagers: [
     {
-      "fileMatch": ["kubernetes/.+\\.ya?ml$", "provision/ansible/.+\\.ya?ml$"],
-      "matchStrings": [
-        "datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( versioning=(?<versioning>\\S+))?\n.*?\"(?<currentValue>.*)\"\n"
+      customType: "regex",
+      description: "Annotated versions: '# renovate: datasource=x depName=y' on the line above a quoted value",
+      managerFilePatterns: ["/^kubernetes/.+\\.ya?ml$/"],
+      matchStrings: [
+        "datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( versioning=(?<versioning>\\S+))?\n.*?\"(?<currentValue>.*)\"\n",
       ],
-      "datasourceTemplate": "{{#if datasource}}{{{datasource}}}{{else}}github-releases{{/if}}",
-      "versioningTemplate": "{{#if versioning}}{{{versioning}}}{{else}}semver{{/if}}"
-    }
+      datasourceTemplate: "{{#if datasource}}{{{datasource}}}{{else}}github-releases{{/if}}",
+      versioningTemplate: "{{#if versioning}}{{{versioning}}}{{else}}semver{{/if}}",
+    },
   ],
-  "ignorePaths": [
-    "**/kubernetes/apps/production/tekton-pipelines/tekton-pipelines/pipelines/**",
-    "**kubernetes/apps/production/tekton-pipelines/tekton-pipelines/tasks/**",
+
+  ignorePaths: [
+    "**/kubernetes/apps/base/bitbucket/**",
     "**/kubernetes/apps/production/development/bitbucket/**",
     "**/kubernetes/apps/base/argocd/**",
-    "**/kubernetes/infrastructure/base/metallb/**",
-    "**/kubernetes/apps/production/media/sabnzbd/app/**",
-    "**/kubernetes/apps/production/media/radarr/app/**",
-    "**/kubernetes/apps/production/media/sonarr/app/**",
-    "**/kubernetes/apps/production/media/prowlarr/app/**",
-    "**/kubernetes/infrastructure/base/kube-vip/**",
-    "**/provision/ansible/playbooks/templates/kube-vip-daemonset.yaml.j2",
-    "**/kubernetes/infrastructure/base/pihole/**"
-  ]
+
+    "**/kubernetes/apps/base/software-factory-hub-backend/**",
+    "**/kubernetes/apps/base/software-factory-hub-frontend/**",
+    "**/kubernetes/apps/production/development/software-factory-hub/backend/**",
+    "**/kubernetes/apps/production/development/software-factory-hub/frontend/**",
+
+    "**/kubernetes/apps/production/security/vaultwarden/**",
+    "**/kubernetes/apps/staging-sj/security/vaultwarden/**",
+    "**/kubernetes/apps/staging-phx/security/vaultwarden/cloudflared-access-tunnel/**",
+    "**/kubernetes/apps/base/cloudflared-access-tunnel/**",
+    "**/kubernetes/infrastructure/base/intel-device-plugin-gpu/**",
+    "**/kubernetes/infrastructure/base/intel-device-plugin-operator/**",
+    "**/kubernetes/infrastructure/production/kube-system/intel-device-plugin/**",
+  ],
+
+  packageRules: [
+    {
+      description: "Majors are opened on request only",
+      matchUpdateTypes: ["major"],
+      dependencyDashboardApproval: true,
+    },
+    {
+      description: "0.x minors can break like a major, so the same applies",
+      matchUpdateTypes: ["minor"],
+      matchCurrentVersion: "/^v?0\\./",
+      dependencyDashboardApproval: true,
+    },
+
+    {
+      description: "A PostgreSQL major upgrade is a migration, not an image bump. Without this, Renovate offers to point the 13, 14, 15 and 16 entries of the CloudNativePG image catalog at 17.",
+      matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
+      matchUpdateTypes: ["major"],
+      enabled: false,
+    },
+
+    {
+      groupName: "rook-ceph",
+      matchDatasources: ["helm"],
+      matchPackageNames: ["rook-ceph", "rook-ceph-cluster"],
+    },
+    {
+      groupName: "mariadb-operator",
+      matchPackageNames: ["mariadb-operator", "mariadb-operator-crds", "ghcr.io/mariadb-operator/mariadb-operator"],
+    },
+    {
+      groupName: "flux",
+      matchPackageNames: ["fluxcd/flux2", "ghcr.io/fluxcd/flux-manifests"],
+    },
+    {
+      description: "CloudNativePG server images: one PR for the minor bumps of every pinned major",
+      groupName: "cloudnative-pg postgresql images",
+      matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
+      matchUpdateTypes: ["minor", "patch", "digest"],
+    },
+
+    {
+      groupName: "app-template v1 releases",
+      matchPackageNames: ["app-template"],
+      matchCurrentVersion: "/^1\\./",
+    },
+    {
+      groupName: "app-template v2 releases",
+      matchPackageNames: ["app-template"],
+      matchCurrentVersion: "/^2\\./",
+    },
+    {
+      groupName: "app-template v3 releases",
+      matchPackageNames: ["app-template"],
+      matchCurrentVersion: "/^3\\./",
+    },
+    {
+      groupName: "app-template v4 releases",
+      matchPackageNames: ["app-template"],
+      matchCurrentVersion: "/^4\\./",
+    },
+
+    {
+      description: "A closed major PR is ignored by title, so the title must not change with each release",
+      matchUpdateTypes: ["major"],
+      semanticCommitType: "feat",
+      commitMessagePrefix: "{{semanticCommitType}}({{semanticCommitScope}})!:",
+      commitMessageExtra: "to {{prettyNewMajor}}",
+    },
+    {
+      matchUpdateTypes: ["minor"],
+      semanticCommitType: "feat",
+      commitMessageExtra: "({{currentVersion}} ➔ {{newVersion}})",
+    },
+    {
+      matchUpdateTypes: ["patch"],
+      semanticCommitType: "fix",
+      commitMessageExtra: "({{currentVersion}} ➔ {{newVersion}})",
+    },
+    {
+      matchUpdateTypes: ["digest"],
+      semanticCommitType: "fix",
+      commitMessageExtra: "({{currentDigestShort}} ➔ {{newDigestShort}})",
+    },
+    {
+      matchDatasources: ["docker"],
+      semanticCommitScope: "container",
+      commitMessageTopic: "image {{depName}}",
+    },
+    {
+      matchDatasources: ["helm"],
+      semanticCommitScope: "helm",
+      commitMessageTopic: "chart {{depName}}",
+    },
+    {
+      matchDepTypes: ["HelmChart"],
+      semanticCommitScope: "helm",
+      commitMessageTopic: "chart {{depName}}",
+    },
+    {
+      matchManagers: ["github-actions"],
+      semanticCommitType: "ci",
+      semanticCommitScope: "github-action",
+      commitMessageTopic: "action {{depName}}",
+    },
+    {
+      matchDatasources: ["github-releases"],
+      semanticCommitType: "chore",
+      semanticCommitScope: "github-release",
+      commitMessageTopic: "release {{depName}}",
+    },
+    {
+      description: "0.x minors get the breaking '!' and a major- branch name",
+      matchUpdateTypes: ["minor"],
+      matchCurrentVersion: "/^v?0\\./",
+      semanticCommitType: "feat",
+      commitMessagePrefix: "{{semanticCommitType}}({{semanticCommitScope}})!:",
+      commitMessageExtra: "({{currentVersion}} ➔ {{newVersion}})",
+      additionalBranchPrefix: "major-",
+    },
+
+    { matchUpdateTypes: ["major"], addLabels: ["type/major"] },
+    { matchUpdateTypes: ["minor"], addLabels: ["type/minor"] },
+    { matchUpdateTypes: ["patch"], addLabels: ["type/patch"] },
+    { matchUpdateTypes: ["digest"], addLabels: ["type/digest"] },
+    { matchDatasources: ["docker"], addLabels: ["renovate/container"] },
+    { matchDatasources: ["helm"], addLabels: ["renovate/helm"] },
+    { matchManagers: ["github-actions"], addLabels: ["renovate/github-action"] },
+    { matchDatasources: ["github-releases"], addLabels: ["renovate/github-release"] },
+  ],
 }

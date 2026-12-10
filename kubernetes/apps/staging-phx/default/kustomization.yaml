@@ -4,5 +4,3 @@ kind: Kustomization
 resources:
   - ./secrets
   - ./podinfo/ks.yaml
-  # - ./homepage/ks.yaml
-  # - ./podinfo-ext/ks.yaml

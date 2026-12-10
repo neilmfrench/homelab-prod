@@ -6,7 +6,3 @@ resources:
   - ./traefik/ks.yaml
   - ./external-dns/ks.yaml
   - ./external-dns-pihole/ks.yaml
-  # - ./cloudflare-ddns/ks.yaml
-  # - ./pihole/ks.yaml
-  # - ./cloudflared/ks.yaml
-  # - ./k8gb/ks.yaml

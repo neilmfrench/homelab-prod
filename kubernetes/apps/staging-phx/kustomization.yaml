@@ -5,6 +5,3 @@ resources:
   - ./default
   - ./flux-system
   - ./security
-  # - ./monitoring
-  # - ./magazine
-  # - ./finance

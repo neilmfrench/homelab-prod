@@ -1,0 +1,169 @@
+---
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  # Must match the Kubernetes version the clusters run.
+  KUBE_VERSION: "1.35.0"
+  FLATE_NO_PROGRESS: "true"
+
+jobs:
+  render:
+    name: render (${{ matrix.cluster }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        cluster:
+          - production
+          - staging-phx
+          - staging-sj
+    env:
+      CLUSTER: ${{ matrix.cluster }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: Install flate
+        uses: home-operations/flate/action@618e44b5785f81a16f64217f0323f0934d638580 # v0.8.2
+        with:
+          cache: true
+
+      - name: Placeholder values for SOPS-encrypted variables
+        run: python3 .github/scripts/flate-supply.py "$CLUSTER" "$RUNNER_TEMP/supply.yaml"
+
+      # Keep the empty --base= and --source-root: without either, this step always passes.
+      - name: Render every Kustomization and HelmRelease
+        run: >-
+          flate test --base=
+          --path "kubernetes/clusters/$CLUSTER"
+          --source-root flux-system/homelab-source=.
+          --supply "$RUNNER_TEMP/supply.yaml"
+          --kube-version "$KUBE_VERSION"
+
+  secrets:
+    name: secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: No plaintext secrets
+        run: python3 .github/scripts/check-secrets.py
+
+  diff:
+    name: diff (${{ matrix.cluster }})
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+    strategy:
+      fail-fast: false
+      matrix:
+        cluster:
+          - production
+          - staging-phx
+          - staging-sj
+    env:
+      CLUSTER: ${{ matrix.cluster }}
+    steps:
+      - name: Checkout the merge result
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          path: head
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Find the main commit it was merged into
+        id: base
+        run: echo "sha=$(git -C head rev-parse HEAD^1)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout main
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          path: base
+          ref: ${{ steps.base.outputs.sha }}
+          persist-credentials: false
+
+      - name: Install flate
+        uses: home-operations/flate/action@618e44b5785f81a16f64217f0323f0934d638580 # v0.8.2
+        with:
+          cache: true
+
+      - name: Render both sides
+        run: |
+          for side in base head; do
+            (
+              cd "$side"
+              python3 "$GITHUB_WORKSPACE/head/.github/scripts/flate-supply.py" "$CLUSTER" "$RUNNER_TEMP/$side-supply.yaml"
+              flate build --base= \
+                --path "kubernetes/clusters/$CLUSTER" \
+                --source-root flux-system/homelab-source=. \
+                --supply "$RUNNER_TEMP/$side-supply.yaml" \
+                --kube-version "$KUBE_VERSION" \
+                > "$RUNNER_TEMP/$side.yaml"
+            )
+          done
+
+      - name: Compare
+        run: |
+          python3 head/.github/scripts/render-diff.py "$CLUSTER" \
+            "$RUNNER_TEMP/base.yaml" "$RUNNER_TEMP/head.yaml" "$RUNNER_TEMP/comment.md"
+          cat "$RUNNER_TEMP/comment.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment on the pull request
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          marker="<!-- render-diff:${CLUSTER} -->"
+          existing=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" --paginate \
+            --jq ".[] | select(.body | startswith(\"${marker}\")) | .id" | head -n 1)
+          if [ -n "$existing" ]; then
+            gh api --method PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${existing}" \
+              -F "body=@${RUNNER_TEMP}/comment.md" > /dev/null
+          elif ! grep -q "no change in rendered manifests" "$RUNNER_TEMP/comment.md"; then
+            gh api --method POST "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" \
+              -F "body=@${RUNNER_TEMP}/comment.md" > /dev/null
+          fi
+
+  ci:
+    name: ci
+    if: always()
+    needs:
+      - render
+      - secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      RENDER: ${{ needs.render.result }}
+      SECRETS: ${{ needs.secrets.result }}
+    steps:
+      - name: All required jobs passed
+        run: |
+          echo "render: $RENDER, secrets: $SECRETS"
+          [ "$RENDER" = "success" ] && [ "$SECRETS" = "success" ]
