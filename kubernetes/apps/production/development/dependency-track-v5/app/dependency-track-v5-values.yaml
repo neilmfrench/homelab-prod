@@ -22,6 +22,10 @@ spec:
         storageClassName: ceph-block
         size: 10Gi
     apiServer:
+      image:
+        registry: harbor.${SECRET_DOMAIN}
+        repository: eee.public/dependency-track-apiserver
+        tag: sha256:398d25d00703d85287b8a0b24030b1fca0e23d064c4ddca5748b218f53759e67
       web:
         resources:
           requests:

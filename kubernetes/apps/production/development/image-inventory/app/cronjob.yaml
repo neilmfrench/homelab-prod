@@ -1,0 +1,79 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: image-inventory
+spec:
+  schedule: "17 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 900
+      ttlSecondsAfterFinished: 86400
+      template:
+        spec:
+          serviceAccountName: image-inventory
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: inventory
+              image: docker.io/alpine/k8s:1.35.10@sha256:6b9b607247ab8f0d0bd2d6173a0b842b4d173c652475c9a715eec0c7ef27eac5
+              command: ["bash", "/scripts/runtime-inventory.sh"]
+              env:
+                - name: HOME
+                  value: /tmp
+                - name: DT_URL
+                  value: http://dependency-track-v5-api-server:8080
+                - name: DT_API_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: image-inventory
+                      key: DT_API_KEY
+                - name: NAMESPACE
+                  value: development
+                - name: TENANT
+                  value: runtime-discovered
+                - name: MAX_NEW_SCANS
+                  value: "10"
+                - name: SCAN_API_VERSION
+                  valueFrom:
+                    configMapKeyRef:
+                      name: image-inventory-config
+                      key: SCAN_API_VERSION
+              resources:
+                requests:
+                  cpu: 10m
+                  memory: 64Mi
+                limits:
+                  memory: 256Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              volumeMounts:
+                - name: scripts
+                  mountPath: /scripts
+                  readOnly: true
+                - name: kubeconfigs
+                  mountPath: /kubeconfigs
+                  readOnly: true
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: scripts
+              configMap:
+                name: image-inventory-script
+            - name: kubeconfigs
+              secret:
+                secretName: image-inventory
+            - name: tmp
+              emptyDir: {}

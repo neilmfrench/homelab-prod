@@ -7,3 +7,4 @@ resources:
   - ./snapshot-controller/ks.yaml
   - ./coredns/ks.yaml
   - ./reloader/ks.yaml
+  - ./image-inventory-rbac/ks.yaml
