@@ -7,3 +7,4 @@ resources:
   - ./snapshot-controller/ks.yaml
   - ./coredns/ks.yaml
   - ./reloader/ks.yaml
+  - ./ankyra-runtime-inventory-rbac/ks.yaml

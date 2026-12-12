@@ -1,0 +1,15 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: cluster-infrastructure-ankyra-runtime-inventory-rbac
+  namespace: flux-system
+spec:
+  path: ./kubernetes/infrastructure/staging-sj/kube-system/ankyra-runtime-inventory-rbac/app
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: homelab-source
+  interval: 30m
+  retryInterval: 1m
+  timeout: 3m
