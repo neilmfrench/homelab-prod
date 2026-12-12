@@ -27,7 +27,7 @@ urlenc() {
 list_running() {
   local cluster=$1
   shift
-  kubectl "$@" get pods --all-namespaces --request-timeout=60s -o json | jq -r --arg c "$cluster" '
+  kubectl "$@" get pods --all-namespaces -o json | jq -r --arg c "$cluster" '
     .items[].status
     | ((.initContainerStatuses // []) + (.containerStatuses // []))[]
     | select((.imageID // "") | test("@sha256:[0-9a-f]{64}$"))
@@ -46,7 +46,7 @@ fi
 shopt -s nullglob
 for kc in "$KUBECONFIG_DIR"/*.kubeconfig; do
   name=$(basename "$kc" .kubeconfig)
-  if ! list_running "$name" --kubeconfig "$kc" >>"$running"; then
+  if ! list_running "$name" --kubeconfig "$kc" --request-timeout=60s >>"$running"; then
     echo "$name: listing pods failed" >&2
     complete=false
   fi
