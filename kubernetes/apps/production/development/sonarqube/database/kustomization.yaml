@@ -5,4 +5,10 @@ namespace: development
 resources:
   - ./postgresql-secret.sops.yaml
   - ./postgresql.yaml
+  - ./restic-config.sops.yaml
+  - ./external-home-restic-config.sops.yaml
+  - ./volsync.yaml
+  - ../../../../base/postgresql-dump
 namePrefix: sonarqube-
+patches:
+  - path: ./postgresql-dump.yaml

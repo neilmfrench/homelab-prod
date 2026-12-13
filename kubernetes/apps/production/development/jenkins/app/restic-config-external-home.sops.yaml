@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: jenkins-data-external-home-restic-config
+type: Opaque
+stringData:
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:APRh/6m+OsgtqmH1m7CBSr3R6bJaSgKyGZ9pOQlIYPiFDnx/7dikxt4RJQ5c74bRebCTmffNwopBEG51t/s7LTUuXCqR6bUbzVRj3Z8A5Is/LmwEhYNYS8/ltleR8jWZmlO8UEgEQeV8yUev9ulwiuWZYW1oYOwvHN3iCtOGt4WcDUDx4yf4+HVn3JaNpQ==,iv:5Ca0Z9SzxB+mPll2jG7r0koES8394gbKPxqAMi6rbdE=,tag:o/6H/EYPDV97LXe3k2QMxA==,type:str]
+    RESTIC_PASSWORD: ENC[AES256_GCM,data:XF+D9Xxcv6W+J1Oyu6LQ+k/WEveCT/xRBDlh2aZFgeGqdVi6vEmWr/BYvePJ8dZi,iv:i6kXm1VeMBam34OSmlz0snYMnjMhNWys5fZCblezqCw=,tag:YbvXvpIkZj5LofnbX2gpHw==,type:str]
+sops:
+    age:
+        - recipient: age1fl92uj8fwujcphes4cxm82qlztxf4kh6j0d2a9at7alpml266p3sedrvx3
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBVL1d1akpuTlJKVzJyQTYz
+            TU1hMFF1WHJEWVNaL01Xd21PVC9DZ1hFR3owCm5PTnZzS0VqWHM0K0xhQVJTQjFR
+            SkRJbm41SHEwcEdaMFJscFpJWndTWVEKLS0tIG9GcnFrcWdET1BabGMwYlJLUm5r
+            eHpqYko4LzlQcGt4bUdZWnVPc05OUGcKCnlstd3Q7atYAJf9pcNIhHYF3R5SwSfh
+            NN8r/KM0trhDrRGrBmug9rSEUk7ZTUIQ6mG4hjWF6sokymq2zo26pA==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2026-12-13T00:11:16Z"
+    mac: ENC[AES256_GCM,data:5CI1IuanHDmA+79zcg8laoch4SOTkkZ629R2Tf664AVAdlL+Xl6bp3sGxKf1fK3aWoGA69fw9ggwDuzUG6HgzQyxaNzr5MPbug+YcOdZebF+xiRPfcKMEyY6/oRfOYKmZcvROZVm1dsCU30H8pOkPGVsepw7IAgBjzTYu1vTxJk=,iv:ExjTPuK3EtBEFzH452wvgkTDMSdqcxJqptFY59feBdE=,tag:0YT71QM5nDFy8n2YoU4DvQ==,type:str]
+    encrypted_regex: ^(data|stringData)$
+    version: 3.10.2

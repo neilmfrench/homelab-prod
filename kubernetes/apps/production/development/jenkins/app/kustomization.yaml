@@ -4,6 +4,9 @@ kind: Kustomization
 namespace: development
 resources:
   - ./data-pvc.yaml
+  - ./restic-config.sops.yaml
+  - ./restic-config-external-home.sops.yaml
+  - ./volsync.yaml
   - ../../../../base/jenkins
 patches:
   - path: ./jenkins-values.yaml

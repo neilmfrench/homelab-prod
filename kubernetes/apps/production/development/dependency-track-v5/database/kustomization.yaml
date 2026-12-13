@@ -6,4 +6,11 @@ resources:
   - ./postgresql-secret.sops.yaml
   - ./kek-secret.sops.yaml
   - ./postgresql.yaml
+  - ./restic-config.sops.yaml
+  - ./external-home-restic-config.sops.yaml
+  - ./volsync.yaml
+  - ../../../../base/postgresql-dump
 namePrefix: dependency-track-v5-
+patches:
+  - path: ./postgresql-dump.yaml
+  - path: ./postgresql-dump-pvc.yaml

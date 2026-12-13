@@ -1,0 +1,28 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: postgresql-dump
+spec:
+  schedule: "30 6 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: dump
+              env:
+                - name: PGHOST
+                  value: dependency-track-v5-postgresql-rw
+                - name: PGDATABASE
+                  value: dtrack
+                - name: PGUSER
+                  valueFrom:
+                    secretKeyRef:
+                      name: dependency-track-v5-postgresql-secret
+                      key: username
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: dependency-track-v5-postgresql-secret
+                      key: password

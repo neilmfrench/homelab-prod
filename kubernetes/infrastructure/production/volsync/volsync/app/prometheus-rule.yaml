@@ -28,3 +28,19 @@ spec:
           for: 15m
           labels:
             severity: critical
+    - name: postgresql-dump.rules
+      rules:
+        - alert: PostgresqlDumpStale
+          annotations:
+            summary: >-
+              {{ $labels.namespace }}/{{ $labels.cronjob }} has had no
+              successful database dump for {{ $value | humanizeDuration }}.
+          expr: |
+            time() - max by (namespace, cronjob) (
+              kube_cronjob_status_last_successful_time{cronjob=~".+-postgresql-dump"}
+              or
+              kube_cronjob_created{cronjob=~".+-postgresql-dump"}
+            ) > 26 * 3600
+          for: 15m
+          labels:
+            severity: critical

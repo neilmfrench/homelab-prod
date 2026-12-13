@@ -1,0 +1,28 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: postgresql-dump
+spec:
+  schedule: "40 6 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: dump
+              env:
+                - name: PGHOST
+                  value: sonarqube-postgresql-rw
+                - name: PGDATABASE
+                  value: sonarqube
+                - name: PGUSER
+                  valueFrom:
+                    secretKeyRef:
+                      name: sonarqube-postgresql-secret
+                      key: username
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: sonarqube-postgresql-secret
+                      key: password

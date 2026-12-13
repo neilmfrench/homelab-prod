@@ -7,8 +7,9 @@ resources:
   - ./bitbucket-database-creds.sops.yaml
   - ./bitbucket-sysadmin-creds.sops.yaml
   - ./shared-data-pvc.yaml
-  # - ./restic-config.sops.yaml
-  # - ./volsync.yaml
+  - ./restic-config.sops.yaml
+  - ./restic-config-external-home.sops.yaml
+  - ./volsync.yaml
   - ../../../../base/bitbucket
 patches:
   - path: ./bitbucket-values.yaml

@@ -1,0 +1,43 @@
+---
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: bitbucket-shared-data
+spec:
+  sourcePVC: bitbucket-shared-data
+  trigger:
+    schedule: "0 7 * * *"
+  restic:
+    copyMethod: Snapshot
+    pruneIntervalDays: 7
+    repository: bitbucket-shared-data-restic-config
+    volumeSnapshotClassName: csi-cephfsplugin-snapclass
+    storageClassName: ceph-filesystem
+    cacheStorageClassName: ceph-block
+    cacheAccessModes:
+      - ReadWriteOnce
+    retain:
+      daily: 7
+      within: 3d
+---
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: bitbucket-shared-data-to-external-home
+spec:
+  sourcePVC: bitbucket-shared-data
+  trigger:
+    schedule: "5 7 * * *"
+  restic:
+    copyMethod: Snapshot
+    pruneIntervalDays: 7
+    repository: bitbucket-shared-data-external-home-restic-config
+    volumeSnapshotClassName: csi-cephfsplugin-snapclass
+    storageClassName: ceph-filesystem
+    cacheStorageClassName: ceph-block
+    cacheAccessModes:
+      - ReadWriteOnce
+    retain:
+      daily: 7
+      weekly: 2
+      monthly: 3

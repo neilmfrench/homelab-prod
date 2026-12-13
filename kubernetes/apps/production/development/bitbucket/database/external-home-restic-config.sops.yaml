@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: external-home-postgresql-dump-restic-config
+type: Opaque
+stringData:
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:RUgbKTTNEv/aZogWczuCsAxCQNsesvT6VOcCtBSUo2Yz/6Omla+lqeRZcDmBp/FOaIDCU0N/0iqjSWGxtXdwCQnc+9Va81Onu9fY1bL1Kpf2AfjifDPDpU+oe2wWjh3sAhr5XeFW9ahN6/F0E+xbJ+sb8Fd5CdHC6B5OyCIofNDCZvfXAKL9G70/YHeOkA==,iv:u5d1xQKfB5E3T2Gk5fjKpmBH+fxxzAV9YPtBjtB1+IM=,tag:P4cQWFS9r7OOlnEScWRU2Q==,type:str]
+    RESTIC_PASSWORD: ENC[AES256_GCM,data:13K26KYhBhkVZnL8Jsntqde7/wuWv4QixCbML4dO7xL0NOZsb0x12CPWkMb10e2/,iv:ZUB0ggC/rrYB7Oooan3F+qI+8ZrOnFxERmS1O/k6dbI=,tag:7EZcN6g88HLk6HOkglKqkg==,type:str]
+sops:
+    age:
+        - recipient: age1fl92uj8fwujcphes4cxm82qlztxf4kh6j0d2a9at7alpml266p3sedrvx3
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB5R0EyVU9kQ0RjQnR5SXYv
+            RmsvNkEvOWtIdlF0Z0ZNaWYwRlNVSW1mbFcwCmdXNUFuR2FzaFV4WWgvSmQ2RjM0
+            T3RGSmxoamFUZFdPVUx1enlnMHFWd3MKLS0tIG1YSHZvYUdyZCtxM0wzdGR4d3lQ
+            VzUxeW1EQVlZdUdpbWUxK2ZKQk8yUjAKnit2DCe/6qUd9rznZT7KD7bXOrXy7YRC
+            2s7I1tOgwNlDeIaEy9eUp/pY7RMemLaxNNoKgxvO3cZ2tNV1w3woBA==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2026-12-13T00:11:16Z"
+    mac: ENC[AES256_GCM,data:DD4uh98UBQuP+0fH+cCPvpbQXadlb9HF6sYptY71sb0BYZ+Hhq0Uo6Q6IVJFLhF3GiinBFodfw3kLgzBWd/xie60UUZ0M2vHJ8eQxLmnKjJOH1n2Efpby1X+ZQINGSZvWNDZAfvw2ZAEU357y4SXrAeitysfNoM6nBjVcYqIKa4=,iv:bV//HfCNKMlQ5dm50+rvtXG0nUzNEKfXuiv8l0xgHFw=,tag:N6Y3Vy4oT3L2IFGIE7mh/Q==,type:str]
+    encrypted_regex: ^(data|stringData)$
+    version: 3.10.2

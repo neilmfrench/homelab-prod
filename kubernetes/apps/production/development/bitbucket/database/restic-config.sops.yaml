@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: postgresql-dump-restic-config
+type: Opaque
+stringData:
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:xQab+ffqT1dx5UHMXrfc/1FBMWd06TB0j64r+gn8kXF+zBxGiXlCcoezlH7z3UjbxsBWzsAUCzePev7M2hvdYh+fITvjNRSSui4jTcmQ3ETOYggjboIN5a8=,iv:K0kfalUJL2NlUkz4YVoGxZZySBHM24WQgwrjdQT5Dyg=,tag:wg/BN+XZ6GjtJOezfkVAcA==,type:str]
+    RESTIC_PASSWORD: ENC[AES256_GCM,data:+pDZeIKWt6vT4V6mkWKr911KQSoAymZcdalgwtP/JCj7oCr7l3FooAr8tNBZ4VH3,iv:T0J2wFAfce/zZKrVYRSysHAYdTGM6HFDHeAkMCPCOH4=,tag:TE0ruX9CPF1topJ9adOEXQ==,type:str]
+    AWS_ACCESS_KEY_ID: ENC[AES256_GCM,data:Bv3jut7Ene4rMeY=,iv:lMR+c/Lv4eaPVcOp8fhrn68pJdRhnNfzW2ujw6Krtdc=,tag:zVme0xXD2QF7kenNmKxkYg==,type:str]
+    AWS_SECRET_ACCESS_KEY: ENC[AES256_GCM,data:K6emRvKtYvalxzcK8ZXVOvtX9iUKVRq/NbPDL7czTeqKXWU70QvY/A==,iv:H2Xsq+CmR8Yfz1ckGrd+fBTn7JSjZg5YjtcQ81QKQcg=,tag:ne/4cXETvmKNOQYw7QdIBA==,type:str]
+sops:
+    age:
+        - recipient: age1fl92uj8fwujcphes4cxm82qlztxf4kh6j0d2a9at7alpml266p3sedrvx3
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBEMERNcmE2TlVuWFNicS9r
+            QVNXRlN1MEJEOGtMb1lzdStoRUJHRlk1SVM4ClRxK2pTK0VIWkRra1JVL3JydXYv
+            V1FYZFBzM05xdmlvb05MR3VPdnN3NmMKLS0tIEdOcVp1RVV2KzhKV0doeU5hWGJU
+            TjkrVXM5Rzl2NE82Ly9HWDZUOEhlV1UK5WnBhRBBPkX9uit2FMdOAGt09V5wvOx1
+            0UKiIVTSA+72DCdBUknVbA9HtnXkI+rVX1yfSfOrKdqe2iA5kjPR4w==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2026-12-13T00:11:16Z"
+    mac: ENC[AES256_GCM,data:zNtjIJgbvV24UJ0EI0FEh8h85zeeiiQhgArRNyzIuhRy7+56+tTYW+RjP4Bqkso7LkMmW/EFhhhgkCVZI28cbY2zYS9x/mIGdZ8TQrud7vIJqt00qYEUr61YHPpSD10XvqXstZ3LpWOLCXsKjcxpEOZ6y61yRcRZklb5vdciJRg=,iv:lI0OPPbuqDngc3C+tFZwjojL3nDkRmbrN/pgGzOt6lg=,tag:b3x9nY0+1Ck1IyUHijQ8Jg==,type:str]
+    encrypted_regex: ^(data|stringData)$
+    version: 3.10.2

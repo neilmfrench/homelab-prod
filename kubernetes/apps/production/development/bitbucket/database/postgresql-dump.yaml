@@ -1,0 +1,25 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: postgresql-dump
+spec:
+  schedule: "50 6 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: dump
+              env:
+                - name: PGHOST
+                  value: bitbucket-postgresql
+                - name: PGDATABASE
+                  value: bitbucket
+                - name: PGUSER
+                  value: bitbucket
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: bitbucket-postgresql
+                      key: password

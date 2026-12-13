@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: bitbucket-shared-data-external-home-restic-config
+type: Opaque
+stringData:
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:baFVy74o0zafeIA5L2Xlkx4EfPrvTMWqw8G3ZwxnxH+OYu+G/IfzjnJTq0tLSwAWdJgjDu8d5f0gnA95h8gh7vAHwQC6igA4ZqRYfMkV21zv3ga50n0JZW9VUNQx6DbJI/5xde2hN+H9bRqsoSWck2WZNm6W02xHeHDf1wOx/qOCIBI0gupB/+v0nepgR4/w,iv:n3pyE/8SlKMrb91S9OPnQs6O4IVhPT4frdS9kpOETAM=,tag:FW4DX5xyh/pcSx/vnCrmnQ==,type:str]
+    RESTIC_PASSWORD: ENC[AES256_GCM,data:aTc1rSAQkwAFnubjgLqV0UhJjhXcQqRC6kRcZFMZ/uQfcJ47cp2rYzFkxM1vKIkh,iv:QOChCduGirz9QY7YsFL4t9F+SjBiLG9G+H3MRvM+xSM=,tag:Pnj0xy6CoMJPi8uv2LuaIA==,type:str]
+sops:
+    age:
+        - recipient: age1fl92uj8fwujcphes4cxm82qlztxf4kh6j0d2a9at7alpml266p3sedrvx3
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSByMEhRaTZqNHZoMlRERlZq
+            ZGZRaUtSZ2lRSkFpQlZienNjdit3VlZBSUh3CjFHdksrVkNJMUNMd0tpMWdwdHNu
+            WWE3cU1MTk9YZEthNFh1MXhtUEwvejQKLS0tIFVOQVpUNzlyUFZ0bVRmcmRwQUxs
+            d2U3Q1pqai96Ym50alNycTlMSDVSOEUKaPwgleQuOwjjEk99fgxM+qx6abmD+OVa
+            BljaIVIdpp23q1hlwZ5yKgFMf6pN6dFF7arqIeAieDD1vMnE4EArKA==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2026-12-13T00:11:16Z"
+    mac: ENC[AES256_GCM,data:lAF3AYayWlq9hwYniyVqMffryLR29TP4dPFxT7xl7q8U80k6Uiip8BjlmCwOkUdrMlgsqEAQwfrYTl543AsGkOkiCd1oPtICAH/la+TAjEM435EifWxooC26li4Ep3wzna4mw8gUE6mY2iSxdF2RCMEjlPX2yMn+gvYlw5iqtZg=,iv:nyMN5xpcFTrR/fB4rOxzs03nAbpNXdBgOv89z2HxteA=,tag:tr5by/CBVnh9LNYQwDkOJQ==,type:str]
+    encrypted_regex: ^(data|stringData)$
+    version: 3.10.2
