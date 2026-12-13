@@ -8,10 +8,9 @@ spec:
   trigger:
     schedule: "0 7 * * *"
   restic:
-    copyMethod: Snapshot
+    copyMethod: Clone
     pruneIntervalDays: 7
     repository: bitbucket-shared-data-restic-config
-    volumeSnapshotClassName: csi-cephfsplugin-snapclass
     storageClassName: ceph-filesystem
     cacheStorageClassName: ceph-block
     cacheAccessModes:
@@ -29,10 +28,9 @@ spec:
   trigger:
     schedule: "5 7 * * *"
   restic:
-    copyMethod: Snapshot
+    copyMethod: Clone
     pruneIntervalDays: 7
     repository: bitbucket-shared-data-external-home-restic-config
-    volumeSnapshotClassName: csi-cephfsplugin-snapclass
     storageClassName: ceph-filesystem
     cacheStorageClassName: ceph-block
     cacheAccessModes:
