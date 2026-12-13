@@ -139,6 +139,8 @@ spec:
       ca:
         cert: "${SECRET_CILIUM_CA_CERT}"
         key: "${SECRET_CILIUM_CA_KEY}"
+      caBundle:
+        enabled: true
 
     ipMasqAgent:
       enabled: false
