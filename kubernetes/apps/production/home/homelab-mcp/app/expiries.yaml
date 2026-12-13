@@ -1,0 +1,15 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: homelab-mcp-expiries
+data:
+  expiries.yaml: |
+    - name: Cilium CA certificate (all clusters)
+      expires: "2027-04-09"
+    - name: Hubble TLS certificates on phx (helm-generated, no auto-renew)
+      expires: "2027-06-07"
+    - name: Omni service account "upgrade"
+      expires: "2027-01-04"
+    - name: image-inventory Omni tokens for phx and sj
+      expires: "2027-12-11"

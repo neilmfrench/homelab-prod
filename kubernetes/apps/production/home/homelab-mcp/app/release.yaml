@@ -1,0 +1,124 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: homelab-mcp
+spec:
+  interval: 15m
+  chart:
+    spec:
+      chart: app-template
+      version: 4.6.2
+      sourceRef:
+        kind: HelmRepository
+        name: bjw-s
+        namespace: flux-system
+  maxHistory: 3
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  uninstall:
+    keepHistory: false
+  values:
+    defaultPodOptions:
+      imagePullSecrets:
+        - name: harbor-global-ro
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+    controllers:
+      homelab-mcp:
+        strategy: RollingUpdate
+        serviceAccount:
+          name: homelab-mcp
+        containers:
+          app:
+            image:
+              repository: harbor.${SECRET_DOMAIN}/homelab-mcp/homelab-mcp
+              tag: "0.1.1"
+              pullPolicy: IfNotPresent
+            env:
+              TZ: America/Los_Angeles
+              MCP_PORT: "3000"
+              MCP_PUBLIC_URL: https://homelab-mcp.${SECRET_DOMAIN}
+              MCP_OIDC_ISSUER: https://id.${SECRET_DOMAIN}/application/o/homelab-mcp/
+              MCP_OIDC_CLIENT_ID: homelab-mcp
+              MCP_ALLOWED_USERS: "neil"
+              LOCAL_CLUSTER_NAME: prod
+              KUBECONFIG_DIR: /kubeconfigs
+              ALERTMANAGER_URL: http://kube-prometheus-stack-alertmanager.monitoring.svc.cluster.local:9093
+              DT_URL: http://dependency-track-v5-api-server.development.svc.cluster.local:8080
+              DT_FRONTEND_URL: https://dtrack-v5.${SECRET_DOMAIN}
+              GITHUB_REPO: neilmfrench/homelab-prod
+              EXPIRIES_FILE: /config/expiries.yaml
+              DT_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: homelab-mcp
+                    key: DT_API_KEY
+            probes:
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /healthz
+                    port: 3000
+                  periodSeconds: 30
+                  failureThreshold: 3
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /healthz
+                    port: 3000
+                  periodSeconds: 10
+              startup:
+                enabled: false
+            resources:
+              requests:
+                cpu: 10m
+                memory: 128Mi
+              limits:
+                memory: 512Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop: ["ALL"]
+    service:
+      app:
+        controller: homelab-mcp
+        ports:
+          http:
+            port: 3000
+    persistence:
+      kubeconfigs:
+        type: secret
+        name: homelab-mcp
+        items:
+          - key: phx.kubeconfig
+            path: phx.kubeconfig
+          - key: sj.kubeconfig
+            path: sj.kubeconfig
+        globalMounts:
+          - path: /kubeconfigs
+            readOnly: true
+      expiries:
+        type: configMap
+        name: homelab-mcp-expiries
+        globalMounts:
+          - path: /config
+            readOnly: true
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp

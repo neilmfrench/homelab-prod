@@ -8,3 +8,4 @@ resources:
   - ./coredns/ks.yaml
   - ./reloader/ks.yaml
   - ./image-inventory-rbac/ks.yaml
+  - ./homelab-mcp-rbac/ks.yaml

@@ -6,3 +6,4 @@ resources:
   - ./home-assistant/ks.yaml
   - ./commute-dashboard/ks.yaml
   - ./go2rtc/ks.yaml
+  - ./homelab-mcp/ks.yaml

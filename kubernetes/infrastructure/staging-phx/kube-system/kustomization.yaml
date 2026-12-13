@@ -8,3 +8,4 @@ resources:
   - ./snapshot-controller/ks.yaml
   - ./coredns/ks.yaml
   - ./image-inventory-rbac/ks.yaml
+  - ./homelab-mcp-rbac/ks.yaml
