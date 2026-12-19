@@ -13,7 +13,7 @@ spec:
     major: 16
   storage:
     storageClass: ceph-block
-    size: 16Gi
+    size: 32Gi
   bootstrap:
     initdb:
       database: dtrack
