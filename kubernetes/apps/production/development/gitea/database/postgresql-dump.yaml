@@ -1,0 +1,28 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: postgresql-dump
+spec:
+  schedule: "35 6 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: dump
+              env:
+                - name: PGHOST
+                  value: gitea-postgresql-rw
+                - name: PGDATABASE
+                  value: gitea
+                - name: PGUSER
+                  valueFrom:
+                    secretKeyRef:
+                      name: gitea-postgresql-secret
+                      key: username
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: gitea-postgresql-secret
+                      key: password

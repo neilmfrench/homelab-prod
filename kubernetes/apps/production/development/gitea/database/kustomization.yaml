@@ -4,8 +4,13 @@ kind: Kustomization
 namespace: development
 resources:
   # - ./restic-config.sops.yaml
+  - ./restic-config-hb.sops.yaml
+  - ./restic-config-phx.sops.yaml
   - ./external-home-restic-config.sops.yaml
   - ./volsync.yaml
   - ./postgresql-secret.sops.yaml
   - ./postgresql.yaml
+  - ../../../../base/postgresql-dump
 namePrefix: gitea-
+patches:
+  - path: ./postgresql-dump.yaml

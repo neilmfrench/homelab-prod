@@ -17,3 +17,49 @@ spec:
       daily: 7
       weekly: 2
       monthly: 3
+---
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: home-assistant-to-hb
+spec:
+  sourcePVC: home-assistant-config
+  trigger:
+    schedule: "5 7 * * *"
+  restic:
+    copyMethod: Snapshot
+    pruneIntervalDays: 7
+    repository: home-assistant-hb-restic-config
+    volumeSnapshotClassName: csi-rbdplugin-snapclass
+    storageClassName: ceph-block
+    moverResources:
+      requests:
+        cpu: 50m
+        memory: 256Mi
+    retain:
+      daily: 7
+      weekly: 2
+      monthly: 3
+---
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: home-assistant-to-phx
+spec:
+  sourcePVC: home-assistant-config
+  trigger:
+    schedule: "20 9 * * *"
+  restic:
+    copyMethod: Snapshot
+    pruneIntervalDays: 7
+    repository: home-assistant-phx-restic-config
+    volumeSnapshotClassName: csi-rbdplugin-snapclass
+    storageClassName: ceph-block
+    moverResources:
+      requests:
+        cpu: 50m
+        memory: 256Mi
+    retain:
+      daily: 7
+      weekly: 2
+      monthly: 3

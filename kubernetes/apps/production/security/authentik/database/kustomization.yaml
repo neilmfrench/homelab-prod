@@ -6,4 +6,10 @@ resources:
   - ./postgresql-secret.sops.yaml
   - ./postgresql.yaml
   - ./postgresql-backup.yaml
+  - ./restic-config-hb.sops.yaml
+  - ./restic-config-phx.sops.yaml
+  - ./volsync.yaml
+  - ../../../../base/postgresql-dump
 namePrefix: authentik-
+patches:
+  - path: ./postgresql-dump.yaml

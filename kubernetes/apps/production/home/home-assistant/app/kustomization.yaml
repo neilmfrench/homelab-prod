@@ -4,6 +4,8 @@ kind: Kustomization
 namespace: home
 resources:
   - ./config-pvc.yaml
+  - ./restic-config-hb.sops.yaml
+  - ./restic-config-phx.sops.yaml
   - ./restic-config-external-home.sops.yaml
   - ./volsync.yaml
   - ./oidc-redirect-middleware.yaml

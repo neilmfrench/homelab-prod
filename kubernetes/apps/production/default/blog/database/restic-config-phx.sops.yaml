@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: mysql-phx-restic-config
+type: Opaque
+stringData:
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:7/rKsKxLM01ck3nhLBfQPspbRsdsm7gWL9GNfTi/WTAw6+c7QBxgvd6t2UgBqGy5t13hhgBWN5qEI6uSk87dpJu/JmC+uUd/898qf6uwHgGWHEB3KP+qwhM84IXNylAtFjH1EEYUN6wrM1KZZ1FbhuHjykv35rkR7czLWA==,iv:HT1jryN+C3O4moaOGzL34xiijXzTUScZN3drRzOfhuI=,tag:NDvJkIEKX+tLa+Qsq0VD2g==,type:str]
+    RESTIC_PASSWORD: ENC[AES256_GCM,data:pVG/wqW0/u1Nggc1y2X14/P8v+VETb6l+twlVMzo7ZTg1ecSv0Ne++K5ls/r73FN,iv:KsvK8a5fZ0dnBvfnFWBQ41z+XXByewUgyo5R7L0+fO4=,tag:pXfh6FXxd4MRSNyPRKazjw==,type:str]
+    AWS_ACCESS_KEY_ID: ENC[AES256_GCM,data:+cs+CQLLdfyWOEmVs/ggarWmE3lxq/92+XgB22giitjQdR5qmBvDvA==,iv:N/uSMLMLoG5WQjXV7ctMcM967XLxXJBoFCCCZ9cvlec=,tag:7Kq7bviKSsIU3wGY3+TZuw==,type:str]
+    AWS_SECRET_ACCESS_KEY: ENC[AES256_GCM,data:HfievJS/5UWRImvLp1vwJSk8Zz/mMPz0EQwCSt+LW5RaYze50x+rW6sGVwo=,iv:dxK/BWoAnGADEbvuKxjE62R0vbNm3/suFhqON1nxUJ4=,tag:lUlFg7a7N5xTqoGRQxss3w==,type:str]
+sops:
+    age:
+        - recipient: age1fl92uj8fwujcphes4cxm82qlztxf4kh6j0d2a9at7alpml266p3sedrvx3
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSAzSGx5SkJwYzFPZzhFd01W
+            VmFmdGoxQ1A4cHRnN1hnTjRNOVVINXJaSlN3CnZZQlhNRXpuSFJMRnhyUkM0Zzh4
+            SnNFWmE3MWJyU2ZDSGNpWjVsMWx2MTgKLS0tIDg2akt4M1o4RE1zTExWRXZGVm84
+            eXZWWER4YXQvUXNiS1cvODBNYkU2alEKof8PhmNqpdr3XZ7CY7Q8q33dths8Krtc
+            EqFWYPrz5eA64OgoiV5yJRGu/LpkmMn9KclPu/Pgm8jfTokvF6pj5Q==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2026-12-22T18:15:59Z"
+    mac: ENC[AES256_GCM,data:RKcFBjtWCQfX1w9Ax1xKP0RnwNgrlTKp8F+GDAGGBY0ukmWsGEO/UAf55JIk729H8WyZIL4Lq2Dg/+Bs+EovFKWNw8+yxouu7lcDrnS8k1GiU2zczGx1cUx1zaJpYBD28I/e8KFFPNsZtDoRRaNFSvNte6cbIX+kUWF3/QSxL5Y=,iv:5axtxmBcnye4pTYrnTSWcHvnFIc7J5gyBhELaVoagyw=,tag:6I+1pi3JUjkoJLbmpvBQWQ==,type:str]
+    encrypted_regex: ^(data|stringData)$
+    version: 3.10.2

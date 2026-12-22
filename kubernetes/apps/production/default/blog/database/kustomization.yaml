@@ -5,8 +5,9 @@ namespace: default
 resources:
   # - ./restic-config.sops.yaml
   # - ./volsync.yaml
+  - ./restic-config-phx.sops.yaml
   - ./external-home-restic-config.sops.yaml
-  # - ./volsync.yaml
+  - ./volsync.yaml
   # - ./data-pvc.yaml
   # - ../../../../base/mysql
   - ./mysql.yaml

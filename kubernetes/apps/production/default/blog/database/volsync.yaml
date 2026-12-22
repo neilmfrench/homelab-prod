@@ -2,24 +2,6 @@
 apiVersion: volsync.backube/v1alpha1
 kind: ReplicationSource
 metadata:
-  name: mysql
-spec:
-  sourcePVC: blog-mysql-data
-  trigger:
-    schedule: "0 7 * * *"
-  restic:
-    copyMethod: Snapshot
-    pruneIntervalDays: 7
-    repository: blog-mysql-restic-config
-    volumeSnapshotClassName: csi-rbdplugin-snapclass
-    storageClassName: ceph-block
-    retain:
-      daily: 7
-      within: 3d
----
-apiVersion: volsync.backube/v1alpha1
-kind: ReplicationSource
-metadata:
   name: mysql-to-external-home
 spec:
   sourcePVC: mysql-data-moco-blog-mysql-0
@@ -31,6 +13,43 @@ spec:
     repository: blog-external-home-mysql-restic-config
     volumeSnapshotClassName: csi-rbdplugin-snapclass
     storageClassName: ceph-block
+    moverSecurityContext:
+      runAsUser: 10000
+      runAsGroup: 10000
+      fsGroup: 10000
+      fsGroupChangePolicy: OnRootMismatch
+    moverResources:
+      requests:
+        cpu: 50m
+        memory: 256Mi
+    retain:
+      daily: 7
+      weekly: 2
+      monthly: 3
+---
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: mysql-to-phx
+spec:
+  sourcePVC: mysql-data-moco-blog-mysql-0
+  trigger:
+    schedule: "45 9 * * *"
+  restic:
+    copyMethod: Snapshot
+    pruneIntervalDays: 7
+    repository: blog-mysql-phx-restic-config
+    volumeSnapshotClassName: csi-rbdplugin-snapclass
+    storageClassName: ceph-block
+    moverSecurityContext:
+      runAsUser: 10000
+      runAsGroup: 10000
+      fsGroup: 10000
+      fsGroupChangePolicy: OnRootMismatch
+    moverResources:
+      requests:
+        cpu: 50m
+        memory: 256Mi
     retain:
       daily: 7
       weekly: 2

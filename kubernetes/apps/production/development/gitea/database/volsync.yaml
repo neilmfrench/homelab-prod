@@ -35,3 +35,49 @@ spec:
       daily: 7
       weekly: 2
       monthly: 3
+---
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: postgresql-dump-to-hb
+spec:
+  sourcePVC: gitea-postgresql-dump
+  trigger:
+    schedule: "0 7 * * *"
+  restic:
+    copyMethod: Snapshot
+    pruneIntervalDays: 7
+    repository: gitea-postgresql-dump-hb-restic-config
+    volumeSnapshotClassName: csi-rbdplugin-snapclass
+    storageClassName: ceph-block
+    moverResources:
+      requests:
+        cpu: 50m
+        memory: 256Mi
+    retain:
+      daily: 7
+      weekly: 2
+      monthly: 3
+---
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: postgresql-dump-to-phx
+spec:
+  sourcePVC: gitea-postgresql-dump
+  trigger:
+    schedule: "30 9 * * *"
+  restic:
+    copyMethod: Snapshot
+    pruneIntervalDays: 7
+    repository: gitea-postgresql-dump-phx-restic-config
+    volumeSnapshotClassName: csi-rbdplugin-snapclass
+    storageClassName: ceph-block
+    moverResources:
+      requests:
+        cpu: 50m
+        memory: 256Mi
+    retain:
+      daily: 7
+      weekly: 2
+      monthly: 3
