@@ -5,6 +5,9 @@ metadata:
   name: rook-ceph-cluster
 spec:
   values:
+    cephImage:
+      repository: quay.io/ceph/ceph
+      tag: v19.2.3
     cephClusterSpec:
       network:
         provider: host
