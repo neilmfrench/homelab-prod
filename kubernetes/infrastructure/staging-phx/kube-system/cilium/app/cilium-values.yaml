@@ -4,10 +4,11 @@ kind: HelmRelease
 metadata:
   name: cilium
 spec:
+  timeout: 15m
   chart:
     spec:
       chart: cilium
-      version: 1.18.17
+      version: 1.19.12
   values:
     # debug:
     #   enabled: true
@@ -149,6 +150,7 @@ spec:
 
     clustermesh:
       useAPIServer: true
+      policyDefaultLocalCluster: false
       config:
         enabled: true
         domain: ${SECRET_DOMAIN}
