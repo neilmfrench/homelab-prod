@@ -7,6 +7,9 @@ resources:
   - ./restic-config-user-avatars.sops.yaml
   - ./restic-config-attachments.sops.yaml
   - ./restic-config-project-background-images.sops.yaml
+  - ./restic-config-attachments-external-home.sops.yaml
+  - ./restic-config-project-background-images-external-home.sops.yaml
+  - ./restic-config-user-avatars-external-home.sops.yaml
   - ./volsync.yaml
   - ../../../../base/planka
 patches:

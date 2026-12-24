@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: grafana-config-external-home-restic-config
+type: Opaque
+stringData:
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:J9jAhpxiCEucXy0CW6kwRnMowG3ftBAZ1CHF2JCIj8naXcYqbeX3pSadSfC1SaQIEKtNeqGK4S8wNjF0j7SXJzTlvEXW7aXkKQ37TFHXnNZCAqIN2pDNNuQvBwbYLvAZLoGGwe3897REa8drXTPPVNmF1dZmzi68kkLDWRWMp0PR1vP9UWCdOQ2fB+UA1ycD,iv:/1mBF2qu1fbI399is8I9LmpttLZJrBjYYnibccFtSqo=,tag:rB012yXFHlI4pRHLxMUveg==,type:str]
+    RESTIC_PASSWORD: ENC[AES256_GCM,data:NrZ3mGGow5tjYM1NnKGqG/3kmgoRcddG7dfZs+8/rQXbqiIuqMvDmnICeWcz/5Lt,iv:KOYRvmX2x15w0Jlv4IBZJGpRJWC8vsrb6iYXjG5hpkw=,tag:SqS+ZR8mZOCCroVPhPTeCA==,type:str]
+sops:
+    age:
+        - recipient: age1fl92uj8fwujcphes4cxm82qlztxf4kh6j0d2a9at7alpml266p3sedrvx3
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBiNjFiQkVUYUxsTE1OMWFO
+            WGhnbE5NQkhLaDkwaWJXV2E3RjlHQW1QK0VVCmZ1R1g5b2NPYjFSQ1hTYkVZa2xz
+            U29SR2RTL0xNUFBtcEdSSGtBVm9yNnMKLS0tIHFiT29PNW1DYUdEODMvN0RNc1pm
+            UTNIVmJkdDA4ek9vTXIxTFB0RjIrK3cKkrm6YQXlw4rbDt68s3Fc9N9spPchMVpZ
+            IWlYFYuPbV/hoqnAfcYW7m7GbFCN2bZQpvuQxSFi29NHKLDJMrzLIg==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2026-12-24T18:36:12Z"
+    mac: ENC[AES256_GCM,data:WwIQZsfgiPzLC876O1UH0yDAtcRfB6DubduFahFtlcgCCnS4kZANd1ipsbNgP7cXEitWE1A2My4ucUgsLhrEteBgw5Wln5D8XA0aG9ls4YFsRlQw/aXuE22vcrvDqoSfCQayWc5yniQxeMxp1JOIzt0bDhikxGQ3mJH9G/mn/zo=,iv:/ydOzpn5hYZWAyXLtfICXMtrdVH8ctqPxKvcvH2a3ps=,tag:jbuApUhPzGtUBpp5TMeZEw==,type:str]
+    encrypted_regex: ^(data|stringData)$
+    version: 3.10.2

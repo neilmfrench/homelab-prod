@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: planka-avatars-external-home-restic-config
+type: Opaque
+stringData:
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:fEeRXL5HPOnQAjXYEaQS86n667xhr0EOaFCN+5Hf6YtcAe3WsnfjWd7DvsM9HthOfCjhZm1c4OSYSR9CJ/NSLYxp8y15QuRMT8hpmEQNh5WZ1Y/4d+E3ykKqCQzWRav86fk55Y/IK3s68oKm0WKoACpF1CBvOvdFvvxMLQx38/B6Jrnyp+H3TkBFKRlfNQcH,iv:qyof96S/bcYTgsPMp+UNStySTBBZXctLL/mpFn4OTRs=,tag:OIyPMJYAabWY+EuKIwhQEw==,type:str]
+    RESTIC_PASSWORD: ENC[AES256_GCM,data:ILxImhJCxYoOzg4ZFcY7CwavB/XMfQVgTRoOIMeXdd+nAplTIs6M8ziDOvvI5kbj,iv:X5JRR2bejGuYKqwTez8pRrrlyGtW5qAiqkntG5JSo4k=,tag:vzZb6+fnwGJ3gDRGxyEsJQ==,type:str]
+sops:
+    age:
+        - recipient: age1fl92uj8fwujcphes4cxm82qlztxf4kh6j0d2a9at7alpml266p3sedrvx3
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSAwdDhJQ213aTJSbGVOOTZw
+            NWZSZzZTcUIxZzZZVkYzRWdVL0pXUjZUY2pNCmo2d0pOZ05RaG1pNnM2dmZhcWUv
+            Rys5TDY3cHlPeGZYbGdJSFZLL1d4ak0KLS0tIFlSSWNOQjdUalJxWDc3bjFUTFM5
+            SENjZXhRSGErWFFUTW1LdjNKL0pjTFkKRtrCrQSVxG7aWjsZ19aGG93RqsTHlAVp
+            hx+iFydJ4rI/wqhWavRdM04dFgtwABSZIRdQeWRLN412nr1BasBGPw==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2026-12-24T18:36:12Z"
+    mac: ENC[AES256_GCM,data:fWyebOQEGleozvnU7zAt8N5VTAHrE3h5ZqzwR7ENN0r8mmWBXc/6rbwJOdgI23LFodFi5WECIrmfMf4rnFApM48/bPq5FqVOdMgaGWXLQiRzL0wA3zJPOfiOBW2gVTXX2mMwKDIMAZtUX2k4zQcay3r1cikPlJaSYHd25hpnuGc=,iv:CRKhWk0qopAvlZrp/HWK3KJENOAQvLLnoqvahCm8/Pk=,tag:r/+tw13L5MsAuYpTMoEafg==,type:str]
+    encrypted_regex: ^(data|stringData)$
+    version: 3.10.2
