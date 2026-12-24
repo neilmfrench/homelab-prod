@@ -71,6 +71,7 @@ spec:
   trigger:
     schedule: "30 8 * * *"
   restic:
+    unlock: "unlock-12-24-2026"
     copyMethod: Snapshot
     pruneIntervalDays: 7
     repository: blog-data-external-home-restic-config
