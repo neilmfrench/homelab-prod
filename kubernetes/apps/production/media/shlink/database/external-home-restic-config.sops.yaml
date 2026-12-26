@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: external-home-mariadb-restic-config
+type: Opaque
+stringData:
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:MTwVMCpG17LdWJgEkQgjjDMi3jXhNqh3iLar/r5dyu2TN9s1gzw0r8PPZcDelRjjs9t3e8w/j2BXlX4CmapJrckZ1EyQ+hMAjt2vJvQGEjcZZHHlskopjExrMdtPY3WVu69ipli/mEopjWCvDPhWZiaMULwshQ9+PVGGGoJ1AznohrBmt/5XAs3CRA==,iv:u0aOSpI7CUISs6Ow04ktzFat8y6GwKtVEuPm3gJZevU=,tag:A2PLmOMLtRpnbjQQAq1hyg==,type:str]
+    RESTIC_PASSWORD: ENC[AES256_GCM,data:ajzc3ih4dwDZ8O4YCesmTurGVZF+tzI0WpALjpAyqNFZ4R+dpXN7VIEPPESygtev,iv:Bft5lnNpU/D0Qh4HixfvB749YTuvP6Bwtm9M2EEUW6g=,tag:1nVYzBY7AV2sInBfl5go0A==,type:str]
+sops:
+    age:
+        - recipient: age1fl92uj8fwujcphes4cxm82qlztxf4kh6j0d2a9at7alpml266p3sedrvx3
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBJOWxZdnppOWxQUWUrWHA2
+            L3pZbFdEQWkrNko4VzZOc1psWFU4V0dEdERJCjZuUlVESU9FRm5Jc3M4eTJpZHNQ
+            dW5CWWE0bHF3eHRWcXVIaVd4QThvbFUKLS0tIEFIMXNkVndIVVJ0Q1c3b2ZuRTlB
+            YVcwZWhGV0UrWHAxc054S2Jwa0tjUmMKgOmyVXadg1PrWh2M8WBUusf/YO5KL/fF
+            jsGDtGLIj7SoiPCHyZDi4TpWxDufKuYCfjIS0VpYddpDCC2mK1BLXw==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2026-12-24T18:44:42Z"
+    mac: ENC[AES256_GCM,data:OoW4Jx7/z7KgcrLjHQsh0JVsiJMb1tjjT5wwmn02u7r4MF7+yGl8mhUYmmExc4HRcz/qcY4o8C6VHGbzYvc6jZl8aGA8Dd/3Idv93UU5sCVKotc8fAT60/oiPz92jShxHtvXiLwSHImn+HIDJvovmS01nQe3FwS0NOBN+nuwHMs=,iv:tp0juIwhFvpH0FJO0eBlmUwVjrU6KtJLdSRIsDMmboM=,tag:C96CSD8TNDrx/S/FLQ2yAw==,type:str]
+    encrypted_regex: ^(data|stringData)$
+    version: 3.10.2

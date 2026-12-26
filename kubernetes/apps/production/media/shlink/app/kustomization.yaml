@@ -4,6 +4,8 @@ kind: Kustomization
 namespace: media
 resources:
   - ./param-pvc.yaml
+  - ./restic-config-external-home.sops.yaml
+  - ./volsync.yaml
   - ../../../../base/shlink
 patches:
   - path: ./shlink-values.yaml

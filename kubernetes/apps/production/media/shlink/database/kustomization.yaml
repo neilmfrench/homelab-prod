@@ -8,4 +8,6 @@ resources:
   - ./mariadb-secret.sops.yaml
   - ./mariadb.yaml
   - ./backup.yaml
+  - ./external-home-restic-config.sops.yaml
+  - ./volsync-external-home.yaml
 namePrefix: shlink-

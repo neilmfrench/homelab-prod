@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: shlink-param-external-home-restic-config
+type: Opaque
+stringData:
+    RESTIC_REPOSITORY: ENC[AES256_GCM,data:LO3eXsoRqwnYy3BWR2p4xOODIo5Hr/WX8wjEyVjFmJBxhUr6iElCIeiH06+v2qw4ngiHsKldKFzAQ9AKwEdBdK2emt1n7aBKhXmNk5XwKximScOmbBmAaHrFNOxeuNnFBHTx/U93lroVKHtC8IRcme4eHDhlm296VC6rcVDmB3OobXTB9hMGfDKzvjhwOA==,iv:BvOCjGfeK4+mjR4OagMC16avRsZcqkIDIz94QyJLthQ=,tag:xM2fNsY5LgovnJ6O6Vb/jg==,type:str]
+    RESTIC_PASSWORD: ENC[AES256_GCM,data:x1QIGArTDgPtYLTRAVwoF+rpJ34t42LNCEynWSSdY3do+JcAeo9hik0wqCTkJ+z9,iv:6Foq6wLMlWBPKxLQ/MB/UBrzDf5nbf7THe37rU7w4Rw=,tag:ZK+SDodcVFICUr2TSQGWVw==,type:str]
+sops:
+    age:
+        - recipient: age1fl92uj8fwujcphes4cxm82qlztxf4kh6j0d2a9at7alpml266p3sedrvx3
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBIdzZOaGRHRjIyN1hYcWdk
+            Z3JIaHhUdG1vM3FzenV4TDFsaFlLdnNFNkNFCmtYSXRPZU1qamZQUktlVUJXZGlm
+            MWhWQ2dIMEVoUUt5VllqOFpaT2k0bVUKLS0tIFgzT2F4czlCTFp2N1lGMWdHcElv
+            bWwwL1FzdHJGTnVVV1RPYkM5bDE2ZFUKxav0kqXbqgJBw8VLDarrRVfla2YnzedL
+            YR09Ir0utlOk81ECImyS3qSr+12FmIX4mArYAr17MiXZ9WfwZ6nhPw==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2026-12-24T18:44:42Z"
+    mac: ENC[AES256_GCM,data:x0x2M2eoH7qKaLXgtezsKsZZzK5lgEr1Y9H/Xq5e29aEM2ZwGI8T2vCDhBcaSqYLoH6xMTt1yseXSi9YEP+R+jEhEg+Z3dy4pUucGFOOptroRxJzIL0kM5YWPFxRFjp2ld2ALwS3hg6qM53HmCL91x9ErBC/1LwSiQSD7DRCdDg=,iv:wMmnvebd9EiT+CJb3QPZu99uuleAtJlBikwKXtnxxDw=,tag:UOxsYUZn+s6SVQhik8h6gw==,type:str]
+    encrypted_regex: ^(data|stringData)$
+    version: 3.10.2
