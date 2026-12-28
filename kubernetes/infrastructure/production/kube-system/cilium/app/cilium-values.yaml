@@ -4,10 +4,11 @@ kind: HelmRelease
 metadata:
   name: cilium
 spec:
+  timeout: 15m
   chart:
     spec:
       chart: cilium
-      version: 1.18.17
+      version: 1.19.12
 
   values:
     k8sServiceHost: "localhost"
@@ -136,6 +137,7 @@ spec:
 
     clustermesh:
       useAPIServer: true
+      policyDefaultLocalCluster: false
       enableEndpointSliceSynchronization: true
       config:
         enabled: true
