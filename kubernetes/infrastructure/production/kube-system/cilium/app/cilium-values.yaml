@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: cilium
-      version: 1.19.12
+      version: 1.20.6
 
   values:
     k8sServiceHost: "localhost"
@@ -167,6 +167,7 @@ spec:
           auto:
             enabled: true
             method: helm
-          server:
-            extraDnsNames:
-              - "*.mesh.${SECRET_DOMAIN}"
+            certValidityDuration: 1095
+            server:
+              extraDnsNames:
+                - "*.mesh.${SECRET_DOMAIN}"
