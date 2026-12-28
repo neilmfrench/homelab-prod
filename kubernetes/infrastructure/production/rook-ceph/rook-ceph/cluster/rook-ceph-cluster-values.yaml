@@ -12,6 +12,7 @@ spec:
       network:
         provider: host
         connections:
+          requireMsgr2: false
           compression:
             enabled: false
       crashCollector:
