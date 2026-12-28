@@ -33,6 +33,7 @@ resources:
   - ./influxdb.yaml
   - ./cilium.yaml
   - ./rook-ceph.yaml
+  - ./ceph-csi-operator.yaml
   - ./openebs-jiva.yaml
   - ./coredns.yaml
   - ./kyverno.yaml

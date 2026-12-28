@@ -11,5 +11,3 @@ spec:
     monitoring:
       enabled: true
     enableDiscoveryDaemon: false
-    csi:
-      enableVolumeGroupSnapshot: false
