@@ -28,6 +28,18 @@ spec:
           for: 15m
           labels:
             severity: critical
+        - alert: VolSyncBackupFailing
+          annotations:
+            summary: >-
+              {{ $labels.namespace }}/{{ $labels.job_name }} backup attempts
+              have been failing for more than an hour.
+          expr: |
+            max by (namespace, job_name) (
+              max_over_time(kube_job_status_failed{job_name=~"volsync-src-.+"}[30m])
+            ) > 0
+          for: 1h
+          labels:
+            severity: critical
     - name: postgresql-dump.rules
       rules:
         - alert: PostgresqlDumpStale
