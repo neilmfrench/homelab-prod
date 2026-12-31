@@ -10,6 +10,6 @@ data:
     - name: Hubble TLS certificates on all clusters (helm-generated, no auto-renew)
       expires: "2027-12-13"
     - name: Omni service account "upgrade"
-      expires: "2027-01-04"
+      expires: "2027-03-31"
     - name: image-inventory Omni tokens for phx and sj
       expires: "2027-12-11"
