@@ -23,7 +23,7 @@ spec:
           app:
             image: &image
               repository: harbor.${SECRET_DOMAIN}/finance-vis/finance-vis
-              tag: "0.2.1"
+              tag: "0.2.2"
               pullPolicy: IfNotPresent
             env:
               TZ: America/Los_Angeles
