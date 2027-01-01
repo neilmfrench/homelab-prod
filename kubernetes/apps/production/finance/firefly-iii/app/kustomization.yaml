@@ -14,3 +14,11 @@ resources:
   - ../../../../base/firefly-iii
 patches:
   - path: ./firefly-iii-values.yaml
+configMapGenerator:
+  - name: firefly-iii-wait-for-database
+    files:
+      - ./wait-for-database.sh
+generatorOptions:
+  disableNameSuffixHash: true
+  annotations:
+    kustomize.toolkit.fluxcd.io/substitute: disabled
